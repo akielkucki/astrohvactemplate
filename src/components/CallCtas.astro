@@ -1,0 +1,18 @@
+---
+// The "Call" + "Request" button pair used in page heads. The request button jumps to #request and can preselect a form chip.
+import IconPhone from './icons/IconPhone.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  label?: string;
+  /** A form chip to preselect, like "No heat". Must match one of site.json form.chips. */
+  topic?: string;
+}
+
+const { label = 'Request service', topic } = Astro.props;
+const { contact } = site;
+---
+<div class="hero-ctas">
+  <a class="btn btn-primary btn-lg" href={contact.phoneHref}><IconPhone />Call {contact.phoneDisplay}</a>
+  <a class="btn btn-ghost btn-lg" href="#request" data-topic={topic}>{label}</a>
+</div>

@@ -1,0 +1,10 @@
+---
+// Five stars filled to a percentage (4.9 of 5 = 98%). Decorative: the number is always written out next to it.
+interface Props {
+  pct: string | number;
+}
+
+const { pct } = Astro.props;
+const d = 'M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.4l-3.9 2.2.9-4.3-3.2-3 4.3-.5zM23 .8l1.9 4 4.3.5-3.2 3 .9 4.3-3.9-2.2-3.9 2.2.9-4.3-3.2-3 4.3-.5zM39 .8l1.9 4 4.3.5-3.2 3 .9 4.3-3.9-2.2-3.9 2.2.9-4.3-3.2-3 4.3-.5zM55 .8l1.9 4 4.3.5-3.2 3 .9 4.3-3.9-2.2-3.9 2.2.9-4.3-3.2-3 4.3-.5zM71 .8l1.9 4 4.3.5-3.2 3 .9 4.3-3.9-2.2-3.9 2.2.9-4.3-3.2-3 4.3-.5z';
+---
+<span class="stars" aria-hidden="true"><svg viewBox="0 0 80 14" width="80" height="14"><path class="stars-off" d={d}/></svg><span class="stars-on" style={`width: ${pct}%`}><svg viewBox="0 0 80 14" width="80" height="14"><path d={d}/></svg></span></span>

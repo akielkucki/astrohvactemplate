@@ -1,0 +1,58 @@
+---
+// Hero: seasonal headline, ratings, the two CTA cards (ink = book a call, white = estimate), one review, and the photo.
+// Copy: site.json seasonal.<season>.hero, heroCtas, reviews.featured, photos.hero.
+import Ratings from '../Ratings.astro';
+import FeaturedQuote from '../FeaturedQuote.astro';
+import Photo from '../Photo.astro';
+import IconArrow from '../icons/IconArrow.astro';
+import { site, url, comment } from '../../lib/site';
+
+const { hero, heroCtas, contact, hours, featuredReview, photos } = site;
+const { repair, install } = heroCtas;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 class="display" id="hero-title">
+        {hero.h1.map((line: string, i: number) => <><span class:list={['line', { accent: i > 0 }]}>{line}</span>{' '}</>)}
+      </h1>
+      <p class="lead">{hero.support}</p>
+      <Ratings />
+
+      <div class="cta-cards">
+        <div class="cta-card cta-repair on-ink">
+          <p class="mono cta-label">{repair.label}</p>
+          <p class="cta-text">{repair.text}</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="#request" data-topic={repair.topic}>{repair.button}<IconArrow /></a>
+            <a class="btn btn-ghost-dark btn-lg" href={contact.phoneHref}>Or call {contact.phoneDisplay}</a>
+          </div>
+          {repair.fine && <p class="mono cta-fine">{repair.fine}</p>}
+          <p class="cta-hours">{hours.display}{contact.smsHref && <> · <a href={contact.smsHref}>Text the same number</a></>}</p>
+        </div>
+        <div class="cta-card cta-install">
+          <p class="mono cta-label">{install.label}</p>
+          <p class="cta-text">{install.text}</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="#request" data-topic={install.topic}>{install.button}<IconArrow /></a>
+            {install.link && <a class="text-link cta-link" href={url(install.linkHref)}>{install.link}</a>}
+          </div>
+        </div>
+      </div>
+
+      {featuredReview ? (
+        <FeaturedQuote review={featuredReview} />
+      ) : (
+        <Fragment set:html={comment('CLIENT: put one strong, real Google review in reviews.featured (quote, name, town, url).')} />
+      )}
+    </div>
+
+    <div class="hero-media">
+      <Photo photo={photos.hero} />
+      {hero.note && (
+        <p class="hero-note mono">{hero.note}{hero.noteLink && <> <a href={url(hero.noteLink.href)}>{hero.noteLink.label} →</a></>}</p>
+      )}
+    </div>
+  </div>
+</section>

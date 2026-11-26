@@ -1,0 +1,28 @@
+---
+// Town list by group plus building types. Data: site.json area.
+import AreasList from '../AreasList.astro';
+import { site } from '../../lib/site';
+
+interface Props {
+  idx?: string;
+}
+
+const { idx = '05' } = Astro.props;
+const { area } = site;
+---
+<section class="section areas" id="areas" aria-labelledby="areas-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="idx">{idx}</span> Service area</p>
+        <h2 class="display h2" id="areas-title">Where we work</h2>
+      </div>
+      <p class="lead">{area.intro}</p>
+    </div>
+    <AreasList />
+    <div class="areas-note">
+      <p class="mono">Building types</p>
+      <p>{area.buildingTypes}</p>
+    </div>
+  </div>
+</section>

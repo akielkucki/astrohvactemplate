@@ -1,0 +1,35 @@
+---
+// One top-level menu (Services, Areas, Resources). Links and the CTA come from site.json "nav" and the data lists.
+// Behavior lives in src/scripts/site.js: hover intent, click to pin open, Escape and focus-out to close.
+import { url } from '../lib/site';
+
+interface Props {
+  menu: Record<string, any>;
+  current?: boolean;
+}
+
+const { menu, current = false } = Astro.props;
+---
+<li class="nav-item has-mega">
+  <button class:list={['nav-top', { 'is-current': current }]} type="button" aria-expanded="false" aria-controls={`mega-${menu.id}`} data-mega-toggle>
+    {menu.label}
+    <svg class="chev" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg>
+  </button>
+  <div class="mega" id={`mega-${menu.id}`} data-mega hidden>
+    <div class="wrap mega-grid" style={`--cols: ${menu.cols}`}>
+      {menu.groups.map((group: any) => (
+        <div class="mega-col">
+          <p class="mono mega-h">{group.name}</p>
+          <ul>
+            {group.items.map((link: any) => <li><a href={url(link.url)}>{link.label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+      <div class="mega-cta">
+        {menu.ctaLabel && <p class="mono mega-h">{menu.ctaLabel}</p>}
+        {menu.ctaText && <p class="mega-cta-text">{menu.ctaText}</p>}
+        <a class="btn btn-primary" href={url(menu.hub)}>{menu.ctaButton}</a>
+      </div>
+    </div>
+  </div>
+</li>

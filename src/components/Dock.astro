@@ -1,0 +1,17 @@
+---
+// Bottom call / text / request bar on phones. Hidden while the form or the menu drawer is on screen (site.js).
+import IconPhone from './icons/IconPhone.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  requestHref: string;
+}
+
+const { requestHref } = Astro.props;
+const { contact } = site;
+---
+<nav class="dock" aria-label="Quick contact">
+  <a class="btn btn-dock" href={contact.phoneHref}><IconPhone />Call</a>
+  {contact.smsHref && <a class="btn btn-dock" href={contact.smsHref}>Text</a>}
+  <a class="btn btn-primary" href={requestHref}>Request</a>
+</nav>

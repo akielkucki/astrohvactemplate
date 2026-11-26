@@ -1,0 +1,43 @@
+---
+// Homepage. Each section is a component in src/components/home; reorder or remove lines below to change the page.
+// The idx props are the small section numbers ("01 Recent work"); renumber them if you reorder.
+import Base from '../layouts/Base.astro';
+import Marquee from '../components/Marquee.astro';
+import Closing from '../components/Closing.astro';
+import Hero from '../components/home/Hero.astro';
+import About from '../components/home/About.astro';
+import Projects from '../components/home/Projects.astro';
+import TrustStrip from '../components/home/TrustStrip.astro';
+import RequestSection from '../components/home/RequestSection.astro';
+import ServicesSplit from '../components/home/ServicesSplit.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Reviews from '../components/home/Reviews.astro';
+import ServiceArea from '../components/home/ServiceArea.astro';
+import Maintenance from '../components/home/Maintenance.astro';
+import Faq from '../components/home/Faq.astro';
+import { site } from '../lib/site';
+
+const { area, contact, business, faq } = site;
+---
+<Base
+  key="index"
+  title={`Heating, Boiler and AC Repair in ${area.primaryTown}, ${contact.state} | ${business.name}`}
+  description={`${business.name} repairs boilers, steam heat, furnaces, mini-splits, PTAC, and central air in ${area.region}. Call ${contact.phoneDisplay} or send a 3-field form and get a text back.`}
+  hasForm
+  schema={['business', 'services', 'faq']}
+  faq={faq}
+>
+  <Hero />
+  <Marquee />
+  <About />
+  <Projects idx="01" />
+  <TrustStrip />
+  <RequestSection idx="02" />
+  <ServicesSplit idx="03" />
+  <HowItWorks idx="04" />
+  <Reviews />
+  <ServiceArea idx="05" />
+  <Maintenance idx="06" />
+  <Faq idx="07" />
+  <Closing requestHref="#request" />
+</Base>

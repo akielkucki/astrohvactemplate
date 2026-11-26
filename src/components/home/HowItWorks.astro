@@ -1,0 +1,27 @@
+---
+// Numbered steps beside a sticky photo. Data: site.json steps, photos.steps.
+import Photo from '../Photo.astro';
+import { site } from '../../lib/site';
+import { pad } from '../../lib/prepare';
+
+interface Props {
+  idx?: string;
+}
+
+const { idx = '04' } = Astro.props;
+const { steps, photos } = site;
+---
+<section class="section" id="how-it-works" aria-labelledby="steps-title">
+  <div class="wrap steps-grid">
+    <div>
+      <p class="eyebrow"><span class="idx">{idx}</span> How it works</p>
+      <h2 class="display h2" id="steps-title">What happens after you reach out.</h2>
+      <ol class="steps">
+        {steps.map((s: any, i: number) => <li class="step"><span class="n mono">{pad(i + 1)}</span><span class="t">{s.title}</span><span class="d">{s.body}</span></li>)}
+      </ol>
+    </div>
+    <div class="photo-sticky">
+      <Photo photo={photos.steps} />
+    </div>
+  </div>
+</section>

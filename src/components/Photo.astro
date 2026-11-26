@@ -1,0 +1,34 @@
+---
+// A job photo, or a labeled placeholder until the client's real photo is in site.json.
+import { url, comment } from '../lib/site';
+
+interface Props {
+  /** { src, alt, width, height, caption?, need, path, eager? } from site.json (see src/lib/prepare.ts). */
+  photo: Record<string, any>;
+}
+
+const { photo } = Astro.props;
+---
+<figure class="photo">
+  {photo.hasSrc ? (
+    <img
+      src={url(photo.src)}
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      loading={photo.eager ? 'eager' : 'lazy'}
+      fetchpriority={photo.eager ? 'high' : undefined}
+      decoding="async"
+    >
+  ) : (
+    <>
+      <Fragment set:html={comment(`CLIENT: replace with a real photo (${photo.need}). Set ${photo.path} in site.json. Do not generate one.`)} />
+      <div class="photo-hole" role="img" aria-label={`Photo placeholder: ${photo.alt}`}>
+        <span class="mono ph-label">Client photo goes here</span>
+        <span class="ph-need">{photo.need}</span>
+        <span class="mono ph-file">site.json: {photo.path}</span>
+      </div>
+    </>
+  )}
+  {photo.caption && <figcaption class="mono">{photo.caption}</figcaption>}
+</figure>

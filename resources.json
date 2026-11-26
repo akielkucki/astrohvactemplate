@@ -1,0 +1,360 @@
+{
+  "page": {
+    "h1": "Plain answers from real service calls.",
+    "lead": "Short guides on the problems we see most in {{area.region}} houses: no-heat calls, banging steam pipes, and deciding between repair and replacement."
+  },
+  "updated": "2026-11-18",
+
+  "groups": [
+    { "id": "troubleshooting", "name": "When something breaks", "intro": "Quick checks before you call, and what the noises mean." },
+    { "id": "planning", "name": "Planning and buying", "intro": "Repair or replace, which system fits, and how to read a quote." },
+    { "id": "seasonal", "name": "Seasonal upkeep", "intro": "Short checklists for fall and spring." },
+    { "id": "buildings", "name": "For building owners", "intro": "COIs, PTACs, and working in managed buildings." }
+  ],
+
+  "articles": [
+    {
+      "slug": "no-heat-checklist",
+      "group": "troubleshooting",
+      "title": "No heat? Five things to check before you call.",
+      "menuTitle": "No-heat checklist",
+      "summary": "Five quick checks that solve a surprising number of no-heat calls, and the signs that mean you should stop and call.",
+      "services": ["emergency", "boilers", "furnaces", "thermostats"],
+      "sections": [
+        {
+          "h": "First, safety",
+          "p": [
+            "If you smell gas, do not touch light switches or the thermostat. Leave the house and call your gas utility or 911 from outside.",
+            "If water is pouring from the boiler or its relief valve, turn the boiler off at its service switch and call {{contact.phoneDisplay}}."
+          ]
+        },
+        {
+          "h": "1. The thermostat",
+          "p": ["Make sure it is set to Heat, the set point is a few degrees above room temperature, and the screen is on. Many thermostats run on AA batteries and go blank when they die."]
+        },
+        {
+          "h": "2. The service switch and the breaker",
+          "p": ["Boilers and furnaces have an on/off switch nearby that looks like a light switch, often with a red cover plate. It gets bumped more often than you would think. Check the breaker panel for a tripped breaker too."]
+        },
+        {
+          "h": "3. The fuel",
+          "p": ["If you heat with oil or propane, check the tank gauge. If your gas stove lights, the gas supply to the house is probably fine."]
+        },
+        {
+          "h": "4. The filter, if you have a furnace",
+          "p": ["A clogged filter can overheat a furnace and trip a safety switch that shuts the burner off. If the filter is gray and caked, replace it and give the system a few minutes."]
+        },
+        {
+          "h": "5. The reset button, if you have an oil burner",
+          "p": ["Oil burners have a red reset button. You can press it once. If the burner does not stay running, do not keep pressing it, because each press can pump more oil into the combustion chamber. Call instead."]
+        }
+      ],
+      "whenToCall": "If none of these bring the heat back, call {{contact.phoneDisplay}} and tell us what you already checked. It saves time on the visit."
+    },
+    {
+      "slug": "banging-steam-pipes",
+      "group": "troubleshooting",
+      "title": "Why steam pipes bang, and how it gets fixed.",
+      "menuTitle": "Banging steam pipes",
+      "summary": "Banging in a steam system almost always means water is sitting where steam should be. Here is where it comes from and what fixes it.",
+      "services": ["steam", "boilers"],
+      "sections": [
+        {
+          "h": "What the bang is",
+          "p": ["Steam moves fast through the pipes. When it hits a pocket of condensed water, it slams that water into a fitting. That is the hammer you hear, often right when the heat comes on."]
+        },
+        {
+          "h": "The usual causes",
+          "list": [
+            "Pipes that lost their pitch, so water pools instead of draining back to the boiler",
+            "A boiler water level set too high, which sends water up into the mains",
+            "One-pipe radiators tilted the wrong way, which traps water inside",
+            "Dirty boiler water that foams and carries water into the pipes",
+            "Clogged or failed main air vents that let steam arrive unevenly"
+          ]
+        },
+        {
+          "h": "What you can check",
+          "p": [
+            "On a one-pipe system, each radiator should tilt slightly toward the pipe it connects to. A thin shim under the far legs can quiet a noisy radiator.",
+            "Radiator valves on one-pipe systems should be fully open or fully closed, never halfway. A half-open valve traps water in the radiator."
+          ]
+        },
+        {
+          "h": "What a tech does",
+          "p": ["We check the water level and the sight glass, watch how the boiler water behaves while it steams, find the low spots in the mains, and test the main vents. Most fixes are adjustments: re-pitching a pipe, skimming the boiler, or replacing a vent."]
+        }
+      ],
+      "whenToCall": "If the banging is loud and new, or the water in the sight glass is jumping, call {{contact.phoneDisplay}}."
+    },
+    {
+      "slug": "ac-not-cooling",
+      "group": "troubleshooting",
+      "title": "AC running but not cooling: what to check.",
+      "menuTitle": "AC not cooling",
+      "summary": "Before you book a repair, a few checks rule out the simple causes of an AC that runs but blows warm air.",
+      "services": ["central-air", "mini-splits"],
+      "sections": [
+        {
+          "h": "Check the settings",
+          "p": ["Set the thermostat to Cool, a few degrees below room temperature, with the fan on Auto. A fan set to On blows air even when the system is not cooling, which can feel like a failure."]
+        },
+        {
+          "h": "Check the filter",
+          "p": ["A clogged filter starves the indoor coil of air. The coil can freeze into a block of ice, and then almost no air comes out at all."]
+        },
+        {
+          "h": "Look at the outdoor unit",
+          "list": [
+            "Is the fan on top spinning while the system runs?",
+            "Is the unit buried in leaves, grass clippings, or a bush?",
+            "Is the disconnect switch on the wall near the unit turned on?"
+          ]
+        },
+        {
+          "h": "Look for ice",
+          "p": ["Ice on the copper line by the outdoor unit, or on the indoor coil, usually means low airflow or low refrigerant. Turn cooling off, set the fan to On to thaw it, and call us. Running a frozen system can damage the compressor."]
+        },
+        {
+          "h": "Look for water",
+          "p": ["Water around the indoor unit usually means a clogged condensate line. Many systems have a safety switch that stops cooling when the drain pan fills."]
+        }
+      ],
+      "whenToCall": "If the outdoor fan is not spinning, the unit hums, or you see ice, call {{contact.phoneDisplay}}."
+    },
+    {
+      "slug": "repair-or-replace",
+      "group": "planning",
+      "title": "Repair or replace: how to decide on an older system.",
+      "menuTitle": "Repair or replace",
+      "summary": "Age alone does not decide it. Here is how we weigh a repair against a replacement, and what to ask for in writing.",
+      "services": ["boiler-replacement", "central-air", "heat-pumps"],
+      "sections": [
+        {
+          "h": "Start with what failed",
+          "p": ["A failed part on a sound system is a repair: a circulator, an ignitor, a capacitor, a control board. A failure at the core of the system is different: a leaking boiler, a cracked heat exchanger, or a dead compressor on an older AC."]
+        },
+        {
+          "h": "Then look at the history",
+          "list": [
+            "How many repair calls in the last two or three years?",
+            "Is the equipment much bigger or smaller than the house needs?",
+            "For AC, does it use R-22 refrigerant, which is no longer produced?",
+            "Are replacement parts still available for this model?"
+          ]
+        },
+        {
+          "h": "Ask for both prices",
+          "p": ["When the answer is not obvious, we write up both: the repair and a replacement. Seeing them side by side, with what each includes, usually makes the decision clear."]
+        },
+        {
+          "h": "What replacement can fix that repair cannot",
+          "p": ["Right-sizing, better efficiency, adding cooling with a heat pump, or getting rid of an oil tank. If none of those matter to you, a good repair is often the better spend."]
+        }
+      ],
+      "whenToCall": "Want a second look at a repair quote or a replacement recommendation? Call {{contact.phoneDisplay}}."
+    },
+    {
+      "slug": "reading-an-hvac-estimate",
+      "group": "planning",
+      "title": "What a written HVAC estimate should include.",
+      "menuTitle": "Reading an estimate",
+      "summary": "A good estimate tells you exactly what you are paying for. Use this list to compare quotes line by line.",
+      "services": ["boiler-replacement", "heat-pumps", "mini-splits"],
+      "sections": [
+        {
+          "h": "The basics",
+          "list": [
+            "The contractor's name, address, phone, and Pennsylvania home improvement registration number",
+            "Your address and a description of the existing system",
+            "The date, and how long the price is good for"
+          ]
+        },
+        {
+          "h": "The work",
+          "list": [
+            "Make, model, and size of any new equipment",
+            "What is being removed and hauled away",
+            "Which existing piping, ductwork, or wiring is reused",
+            "Permits and inspections, and who handles them",
+            "The start date and how long the work takes"
+          ]
+        },
+        {
+          "h": "The money",
+          "list": [
+            "The total price, and what is and is not included",
+            "The deposit and payment schedule",
+            "Warranty terms for equipment and for labor, listed separately"
+          ]
+        },
+        {
+          "h": "Why it matters",
+          "p": ["Pennsylvania requires a written contract with specific details, including the contractor's registration number, for most home improvement work. A clear estimate protects you and makes two quotes easy to compare."]
+        }
+      ],
+      "whenToCall": "Have an estimate you want explained? Call {{contact.phoneDisplay}}."
+    },
+    {
+      "slug": "mini-split-or-central-air",
+      "group": "planning",
+      "title": "Mini-split or central air: which fits your house?",
+      "menuTitle": "Mini-split or central air",
+      "summary": "Ductwork, layout, and how you use the rooms decide it. Here is a plain comparison.",
+      "services": ["mini-splits", "central-air", "heat-pumps"],
+      "sections": [
+        {
+          "h": "If you already have good ductwork",
+          "p": ["Central air or a ducted heat pump usually makes sense. The ducts are already paid for, the indoor equipment is out of sight, and one thermostat runs the house."]
+        },
+        {
+          "h": "If you have no ducts",
+          "p": ["Ductless mini-splits avoid opening walls and ceilings to run ductwork. That is why they are common in houses with radiators. Each room gets its own indoor head and its own control."]
+        },
+        {
+          "h": "If it is one problem room",
+          "p": ["An addition, a finished attic, or a sunroom often does better with its own single-zone mini-split than with a bigger central system straining to reach it."]
+        },
+        {
+          "h": "Trade-offs to weigh",
+          "list": [
+            "Mini-split heads are visible on the wall",
+            "Central systems depend on ductwork that is sealed and sized right",
+            "Mini-splits let you heat or cool only the rooms you use",
+            "Either one can be a heat pump, which adds efficient heating"
+          ]
+        }
+      ],
+      "whenToCall": "We can look at the house and price both options. Call {{contact.phoneDisplay}} or send the form."
+    },
+    {
+      "slug": "fall-heating-checklist",
+      "group": "seasonal",
+      "title": "Fall heating checklist for homeowners.",
+      "menuTitle": "Fall heating checklist",
+      "summary": "A short list to run through before the first cold night, so your first call of the season is not a no-heat call.",
+      "services": ["maintenance", "boilers", "furnaces"],
+      "sections": [
+        {
+          "h": "Before you need heat",
+          "list": [
+            "Turn the heat on for an hour on a mild day and make sure every room warms up",
+            "Replace the furnace filter",
+            "Clear storage away from the boiler or furnace, at least a few feet",
+            "Test smoke and carbon monoxide alarms and replace their batteries"
+          ]
+        },
+        {
+          "h": "If you have a boiler",
+          "list": [
+            "On a hot-water boiler, note the pressure gauge reading while the boiler is cold",
+            "On a steam boiler, check that water is visible in the sight glass",
+            "Bleed air from hot-water radiators that stay cold at the top"
+          ]
+        },
+        {
+          "h": "If you heat with oil or propane",
+          "list": [
+            "Check the tank level and schedule a delivery before the cold sets in",
+            "Look for leaks or rust around the tank and its lines"
+          ]
+        },
+        {
+          "h": "Book the tune-up",
+          "p": ["A fall cleaning and safety check catches the problems that otherwise show up on the coldest night. It is part of our maintenance plan."]
+        }
+      ],
+      "whenToCall": "Book a fall heating visit: call {{contact.phoneDisplay}} or send the form with Maintenance picked."
+    },
+    {
+      "slug": "spring-ac-checklist",
+      "group": "seasonal",
+      "title": "Spring AC checklist.",
+      "menuTitle": "Spring AC checklist",
+      "summary": "Get the cooling side ready before the first hot week, when every HVAC phone in the county rings at once.",
+      "services": ["maintenance", "central-air", "mini-splits"],
+      "sections": [
+        {
+          "h": "Outside",
+          "list": [
+            "Clear leaves, grass, and plants at least two feet from the outdoor unit",
+            "Make sure the unit sits level on its pad",
+            "Check that the foam insulation on the larger copper line is intact"
+          ]
+        },
+        {
+          "h": "Inside",
+          "list": [
+            "Replace the filter",
+            "Open supply and return vents and move furniture that blocks them",
+            "Check that the drain pan under the indoor unit is dry and the condensate line is not clogged"
+          ]
+        },
+        {
+          "h": "The first run",
+          "p": ["Run the system on a mild day. After 15 minutes, the air from the vents should feel clearly cooler than the room. If it does not, or the outdoor fan is not spinning, call before the heat arrives."]
+        },
+        {
+          "h": "Book the tune-up",
+          "p": ["A spring visit checks refrigerant pressures, cleans the coils, and clears the condensate line. It is part of our maintenance plan."]
+        }
+      ],
+      "whenToCall": "Book a spring AC check: call {{contact.phoneDisplay}} or send the form with Maintenance picked."
+    },
+    {
+      "slug": "coi-requests",
+      "group": "buildings",
+      "title": "COI requests: what building management needs from a contractor.",
+      "menuTitle": "COI requests explained",
+      "summary": "Many condo and apartment buildings will not let a contractor in without a certificate of insurance. Here is how to get one sorted quickly.",
+      "services": ["ptac", "mini-splits"],
+      "sections": [
+        {
+          "h": "What a COI is",
+          "p": ["A certificate of insurance is a one-page summary showing that a contractor carries liability insurance, and how much. Building managers ask for it so the building is covered if something goes wrong during the work."]
+        },
+        {
+          "h": "What to ask your building for",
+          "list": [
+            "The exact name of the certificate holder",
+            "Any additional insured names, such as the management company or condo association",
+            "The required coverage limits",
+            "Where to send it, and how far ahead of the visit"
+          ]
+        },
+        {
+          "h": "How we handle it",
+          "p": ["Send us those details when you book. We request the certificate from our insurance agent and email it to the building before the visit, so the tech is not stuck at the front desk."]
+        }
+      ],
+      "whenToCall": "Booking work in a managed building? Call {{contact.phoneDisplay}} with the building's COI requirements handy."
+    },
+    {
+      "slug": "ptac-replacement",
+      "group": "buildings",
+      "title": "PTAC replacement: matching the sleeve and the power.",
+      "menuTitle": "PTAC replacement guide",
+      "summary": "Most PTAC swaps are simple if the new unit matches the wall sleeve and the electrical supply. Here is what gets checked.",
+      "services": ["ptac"],
+      "sections": [
+        {
+          "h": "The wall sleeve",
+          "p": ["A PTAC slides into a metal sleeve built into the wall. Standard sleeve sizes are common, so most replacements fit without wall work. If the sleeve is rusted through, damaged, or an unusual size, it gets replaced too."]
+        },
+        {
+          "h": "The power",
+          "p": ["PTACs are made for specific voltages and amperages and use matching plugs. The new unit has to match the outlet and circuit, or the circuit needs to be updated first."]
+        },
+        {
+          "h": "The heat source",
+          "p": ["Some PTACs heat with electric resistance, some are heat pumps with backup heat, and some connect to a building's hot water or steam. The replacement should match how the building is set up."]
+        },
+        {
+          "h": "The outdoor grille and drainage",
+          "p": ["The outdoor grille and condensate drainage should match the building's setup, so water does not drip onto the facade or the sidewalk below."]
+        }
+      ],
+      "whenToCall": "Replacing one unit or a whole floor? Call {{contact.phoneDisplay}} for a written quote."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+---
+// Homepage FAQ. Data: site.json faq (also goes into FAQPage schema via the layout).
+import FaqList from '../FaqList.astro';
+import { site } from '../../lib/site';
+
+interface Props {
+  idx?: string;
+}
+
+const { idx = '07' } = Astro.props;
+const { faq, contact } = site;
+---
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <p class="eyebrow"><span class="idx">{idx}</span> FAQ</p>
+      <h2 class="display h2" id="faq-title">Questions people ask before they call.</h2>
+      <p class="lead">Something else? Call <a class="text-link" href={contact.phoneHref}>{contact.phoneDisplay}</a>.</p>
+    </div>
+    <FaqList items={faq} />
+  </div>
+</section>

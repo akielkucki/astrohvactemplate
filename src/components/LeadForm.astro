@@ -1,0 +1,68 @@
+---
+// The 3-field request form. Copy, chips, and the endpoint come from site.json "form".
+// Validation, the demo send, ?form-error, ?topic=, and the live SMS preview are in src/scripts/site.js.
+import IconPhone from './icons/IconPhone.astro';
+import { site, url, comment } from '../lib/site';
+
+const { form, contact } = site;
+---
+<div class="form-card">
+  <div class="form-head">
+    <p class="eyebrow">Request form</p>
+    <h2 class="form-title" id="request-title">{form.title}</h2>
+  </div>
+  <Fragment set:html={comment('CLIENT: set form.endpoint in site.json to the live SMS + Google Sheet endpoint. Empty means demo mode: nothing is sent.')} />
+  <form class="lead-form" data-lead-form data-endpoint={form.endpoint} method="post" action={form.endpoint || '#request'} novalidate aria-labelledby="request-title">
+    <div class="field">
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+      <p class="field-error" id="f-name-err" hidden></p>
+    </div>
+    <div class="field">
+      <label for="f-phone">Mobile phone</label>
+      <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="f-phone-err">
+      <p class="field-error" id="f-phone-err" hidden></p>
+    </div>
+    {form.showEmail && (
+      <div class="field">
+        <label for="f-email">Email <span class="opt">(optional)</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email">
+      </div>
+    )}
+    <div class="field">
+      <label for="f-issue">What's going on</label>
+      <fieldset class="chips">
+        <legend class="visually-hidden">Pick the closest match (optional)</legend>
+        {form.chips.map((chip: string) => <label class="chip"><input type="radio" name="topic" value={chip}><span>{chip}</span></label>)}
+      </fieldset>
+      <textarea id="f-issue" name="issue" rows="2" required aria-describedby="f-issue-err" placeholder={form.issuePlaceholder}></textarea>
+      <p class="field-error" id="f-issue-err" hidden></p>
+    </div>
+    <div class="hp" aria-hidden="true">
+      <label for="f-website">Leave this empty</label>
+      <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    {form.consentCheckbox && (
+      <div class="consent-wrap">
+        <label class="consent-check">
+          <input type="checkbox" name="consent" required aria-describedby="f-consent-err">
+          <span>{form.consentText} See our <a href={url('privacy/')}>Privacy policy</a> and <a href={url('terms/')}>Terms</a>.</span>
+        </label>
+        <p class="field-error" id="f-consent-err" hidden></p>
+      </div>
+    )}
+    <div class="form-alert" role="alert" data-form-alert>
+      <p data-alert="invalid" hidden>A few fields need a fix. Or call <a href={contact.phoneHref}>{contact.phoneDisplay}</a>.</p>
+      <p data-alert="failed" hidden>We could not send that. Call <a href={contact.phoneHref}>{contact.phoneDisplay}</a> or try again.</p>
+    </div>
+    <button class="btn btn-primary btn-lg btn-block" type="submit" data-submit>{form.button}</button>
+    <p class="form-micro">{form.microcopy}</p>
+    {!form.consentCheckbox && <p class="form-consent">{form.consentText} <a href={url('privacy/')}>Privacy policy</a> and <a href={url('terms/')}>Terms</a>.</p>}
+  </form>
+  <div class="form-success" data-form-success tabindex="-1" aria-live="polite" hidden>
+    <p class="eyebrow">Request sent</p>
+    <h3>We got it.</h3>
+    <p>A confirmation text is on its way to <strong data-success-phone>your phone</strong>. If this is an emergency, call <a href={contact.phoneHref}>{contact.phoneDisplay}</a> now.</p>
+    <a class="btn btn-primary btn-lg" href={contact.phoneHref}><IconPhone />Call {contact.phoneDisplay}</a>
+  </div>
+</div>

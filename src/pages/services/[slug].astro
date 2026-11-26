@@ -1,0 +1,111 @@
+---
+// One page per enabled entry in site.json "services". Edit the copy there, not here.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CallCtas from '../../components/CallCtas.astro';
+import Photo from '../../components/Photo.astro';
+import FaqList from '../../components/FaqList.astro';
+import RequestBand from '../../components/RequestBand.astro';
+import { site, url } from '../../lib/site';
+import { pad } from '../../lib/prepare';
+
+export function getStaticPaths() {
+  return site.services.map((item: any) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { area, contact, business, hours } = site;
+const crumbs = [{ label: 'Services', href: 'services/' }, { label: item.menuName }];
+---
+<Base
+  key="service"
+  title={`${item.name} in ${area.primaryTown}, ${contact.state} | ${business.name}`}
+  description={`${item.short} ${business.name} serves ${area.summary}. Call ${contact.phoneDisplay}.`}
+  section="services"
+  hasForm
+  crumbs={crumbs}
+  schema={['business', 'service', 'faq', 'breadcrumb']}
+  faq={item.faq}
+  item={item}
+>
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap page-head-grid">
+      <div>
+        <Crumbs items={crumbs} />
+        <p class="eyebrow"><span class="idx">{item.num}</span> {item.groupName}</p>
+        <h1 class="display" id="page-title">{item.name} in {area.primaryTown}, {contact.state}.</h1>
+        <p class="lead">{item.body}</p>
+        <CallCtas label={`Request ${item.menuName}`} topic={item.topic} />
+        <p class="hero-meta mono">{hours.display} · Written price before work starts</p>
+      </div>
+      <div>
+        <Photo photo={item.photo} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="What we see and what to watch for">
+    <div class="wrap detail-grid">
+      {item.common.length > 0 && (
+        <div>
+          <p class="eyebrow">Common calls</p>
+          <ul class="path-list compact">
+            {item.common.map((x: string, i: number) => <li><span class="idx mono">{pad(i + 1)}</span><span class="t">{x}</span></li>)}
+          </ul>
+        </div>
+      )}
+      {item.signs.length > 0 && (
+        <div>
+          <p class="eyebrow">{item.signsTitle}</p>
+          <ul class="path-list compact">
+            {item.signs.map((x: string, i: number) => <li><span class="idx mono">{pad(i + 1)}</span><span class="t">{x}</span></li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {item.faq.length > 0 && (
+    <section class="section band-alt" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="faq-side">
+          <p class="eyebrow">Questions</p>
+          <h2 class="display h2" id="faq-title">{item.menuName}: what people ask.</h2>
+          <p class="lead">Something else? Call <a class="text-link" href={contact.phoneHref}>{contact.phoneDisplay}</a>.</p>
+        </div>
+        <FaqList items={item.faq} />
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-label="Related">
+    <div class="wrap detail-grid">
+      {item.related.length > 0 && (
+        <div>
+          <p class="eyebrow">More {item.groupName}</p>
+          <ul class="path-list rows">
+            {item.related.map((s: any) => (
+              <li><a href={url(s.url)}><span class="idx mono">{s.num}</span><span class="t">{s.name}</span><span class="d">{s.short}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div>
+        {item.guides.length > 0 && (
+          <>
+            <p class="eyebrow">Guides</p>
+            <ul class="path-list compact">
+              {item.guides.map((a: any) => <li><a href={url(a.url)}><span class="t">{a.title}</span></a></li>)}
+            </ul>
+          </>
+        )}
+        <p class="eyebrow towns-label">Towns we cover</p>
+        <p class="town-inline">
+          {area.towns.map((t: any) => <>{t.hasPage ? <a href={url(t.url)}>{t.name}</a> : <span>{t.name}</span>}{' '}</>)}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <RequestBand />
+</Base>

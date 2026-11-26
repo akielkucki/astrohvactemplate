@@ -1,0 +1,18 @@
+---
+// One strong review under the hero buttons. Data: site.json reviews.featured.
+import Stars from './Stars.astro';
+
+interface Props {
+  review: Record<string, any>;
+}
+
+const { review } = Astro.props;
+---
+<figure class="hero-quote">
+  <blockquote><p>“{review.quote}”</p></blockquote>
+  <figcaption>
+    <Stars pct={review.pct} />
+    <span class="mono">{review.name}{review.town && `, ${review.town}`}{review.source && <> · {review.url ? <a href={review.url} rel="noopener">{review.source}</a> : review.source}</>}</span>
+    {review.sample && <span class="sample-tag mono">Sample review</span>}
+  </figcaption>
+</figure>

@@ -1,0 +1,28 @@
+---
+// Google and Yelp rating badges for the hero. Data: site.json reviews.google / reviews.yelp.
+import Stars from './Stars.astro';
+import { site, comment } from '../lib/site';
+
+const { ratings, ratingsSample } = site;
+---
+{ratings.length > 0 ? (
+  <div class="ratings">
+    <ul class="ratings-list">
+      {ratings.map((r: any) => {
+        const inner = (
+          <>
+            <span class="r-src mono">{r.label}</span>
+            <span class="r-score">{r.rating}</span>
+            <Stars pct={r.pct} />
+            <span class="r-count">{r.count} reviews</span>
+            <span class="visually-hidden">: {r.rating} out of 5 stars from {r.count} {r.label} reviews</span>
+          </>
+        );
+        return <li class="rating">{r.url ? <a href={r.url} rel="noopener">{inner}</a> : inner}</li>;
+      })}
+    </ul>
+    {ratingsSample && <p class="sample-tag mono">Sample ratings</p>}
+  </div>
+) : (
+  <Fragment set:html={comment('CLIENT: add the real Google (and Yelp, if they have one) rating, review count, and listing URL under reviews.google / reviews.yelp. Never invent a count.')} />
+)}

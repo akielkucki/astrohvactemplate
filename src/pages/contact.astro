@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { site, url, comment } from '../lib/site';
+
+const { area, contact, business, hours } = site;
+---
+<Base
+  key="contact"
+  title={`Contact ${business.name} | HVAC in ${area.primaryTown}, ${contact.state}`}
+  description={`Call or text ${contact.phoneDisplay}, or send a 3-field form. ${business.name} serves ${area.summary}. ${hours.display}.`}
+  hasForm
+  schema={['business']}
+>
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1 class="display" id="page-title">Reach a heating and AC tech in {area.primaryTown}.</h1>
+      <p class="lead">Call, text, or send the form. {contact.responseNote}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Contact details and request form">
+    <div class="wrap request-grid">
+      <div>
+        <Fragment set:html={comment('CLIENT: confirm hours, address, and the response time note match how the shop really works.')} />
+        <dl class="contact-list">
+          <div>
+            <dt class="mono">Call</dt>
+            <dd><a class="big" href={contact.phoneHref}>{contact.phoneDisplay}</a><span class="note">Fastest for no-heat or no-cooling.</span></dd>
+          </div>
+          {contact.smsHref && (
+            <div>
+              <dt class="mono">Text</dt>
+              <dd><a href={contact.smsHref}>{contact.smsDisplay}</a><span class="note">Send a photo of the unit or the error code if you have one.</span></dd>
+            </div>
+          )}
+          {contact.email && (
+            <div>
+              <dt class="mono">Email</dt>
+              <dd><a href={contact.emailHref}>{contact.email}</a></dd>
+            </div>
+          )}
+          <div>
+            <dt class="mono">Hours</dt>
+            <dd>{hours.display}</dd>
+          </div>
+          <div>
+            <dt class="mono">Address</dt>
+            <dd>{contact.street && <>{contact.street}<br></>}{contact.cityLine}</dd>
+          </div>
+          <div>
+            <dt class="mono">Area</dt>
+            <dd>{area.summary}. <a href={url('areas/')}>See the town list</a></dd>
+          </div>
+          {business.license && (
+            <div>
+              <dt class="mono">License</dt>
+              <dd>{business.license}</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+      <div id="request">
+        <LeadForm />
+      </div>
+    </div>
+  </section>
+</Base>

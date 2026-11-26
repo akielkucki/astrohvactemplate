@@ -1,0 +1,56 @@
+---
+// CLIENT: plain-language starting point, not legal advice. Have the client review it before launch.
+import Base from '../layouts/Base.astro';
+import { site, url } from '../lib/site';
+
+const { business, contact, legal } = site;
+---
+<Base
+  key="terms"
+  title={`Terms | ${business.name}`}
+  description={`Terms for using the ${business.name} website, the service request form, and text messages.`}
+>
+  <div class="wrap">
+    <article class="prose" aria-labelledby="page-title">
+      <p class="eyebrow">Policy</p>
+      <h1 class="display page-h1" id="page-title">Terms</h1>
+      <p class="updated mono">Last updated: {legal.updated}</p>
+
+      <h2>About these terms</h2>
+      <p>These terms cover your use of this website, which is run by {business.legalName} ("{business.name}", "we", "us"). By using the site or sending the request form, you agree to them. If you do not agree, please call us at <a href={contact.phoneHref}>{contact.phoneDisplay}</a> instead.</p>
+
+      <h2>Service requests</h2>
+      <p>Sending the form asks us to contact you. It does not book an appointment or create a contract. An appointment is set when we confirm a time with you by phone or text.</p>
+      <p>If you have no heat, a gas smell, or any situation that feels unsafe, do not wait for a reply to the form. Call us at <a href={contact.phoneHref}>{contact.phoneDisplay}</a>. For a gas smell, leave the building and call your gas utility or 911 first.</p>
+
+      <h2>Prices and work</h2>
+      <p>We diagnose the problem and give you a price in writing before we start a repair. Repair and installation work is covered by that written estimate or by a separate written contract, not by this website. Prices and service descriptions on this site are general information and can change.</p>
+      {business.license && <p>{business.licenseLabel}: {business.license}.</p>}
+
+      <h2>Text message terms</h2>
+      <ul>
+        <li>When you send the form, you agree to get texts from {business.name} about your request, including one automatic confirmation text.</li>
+        <li>Message frequency depends on your request. Message and data rates may apply.</li>
+        <li>Reply STOP to cancel at any time. Reply HELP for help, or call <a href={contact.phoneHref}>{contact.phoneDisplay}</a>.</li>
+        <li>Carriers are not liable for delayed or undelivered messages.</li>
+        <li>Your number is handled as described in our <a href={url('privacy/')}>Privacy policy</a>.</li>
+      </ul>
+
+      <h2>Using this site</h2>
+      <p>Please send accurate contact details and do not use the form to send spam, harmful code, or anything unlawful. We may ignore requests that look automated or abusive.</p>
+      <p>We try to keep the site accurate, but it may contain mistakes or be unavailable at times. The site is provided as is. To the extent the law allows, we are not responsible for losses caused by using or being unable to use the website. This does not limit our responsibility for work we perform, which is covered by your estimate or contract and by law.</p>
+
+      <h2>Photos and content</h2>
+      <p>The text and photos on this site belong to {business.name} or are used with permission. Please do not copy them for commercial use without asking.</p>
+
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of {contact.stateName}.</p>
+
+      <h2>Changes</h2>
+      <p>We may update these terms. The date at the top shows the latest version.</p>
+
+      <h2>Contact</h2>
+      <p>{business.legalName}<br>{contact.street && <>{contact.street}<br></>}{contact.cityLine}<br><a href={contact.phoneHref}>{contact.phoneDisplay}</a>{contact.email && <><br><a href={contact.emailHref}>{contact.email}</a></>}</p>
+    </article>
+  </div>
+</Base>

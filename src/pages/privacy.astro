@@ -1,0 +1,68 @@
+---
+// CLIENT: plain-language starting point, not legal advice. Have the client review it, and update it if they add analytics, chat, or new vendors.
+import Base from '../layouts/Base.astro';
+import { site, url, comment } from '../lib/site';
+
+const { business, contact, form, legal } = site;
+---
+<Base
+  key="privacy"
+  title={`Privacy Policy | ${business.name}`}
+  description={`How ${business.name} handles the name, phone number, and details you send through this website, including text messages.`}
+>
+  <div class="wrap">
+    <article class="prose" aria-labelledby="page-title">
+      <p class="eyebrow">Policy</p>
+      <h1 class="display page-h1" id="page-title">Privacy policy</h1>
+      <p class="updated mono">Last updated: {legal.updated}</p>
+
+      <h2>Who we are</h2>
+      <p>This website is run by {business.legalName} ("{business.name}", "we", "us"), based in {contact.cityLine}. You can reach us at <a href={contact.phoneHref}>{contact.phoneDisplay}</a>{contact.email && <> or <a href={contact.emailHref}>{contact.email}</a></>}.</p>
+
+      <h2>What we collect</h2>
+      <p>When you send the request form, we collect:</p>
+      <ul>
+        <li>Your name</li>
+        <li>Your phone number</li>
+        {form.showEmail && <li>Your email address, if you choose to give it</li>}
+        <li>What you write about the problem, and the topic button you picked</li>
+        <li>The page you sent it from and the date and time</li>
+      </ul>
+      <p>If you call or text us, your phone carrier and our phone provider record the number and the time, like any phone call.</p>
+      <p>Our web host keeps standard server logs, such as IP address, browser type, and pages requested, to keep the site running and secure. This site does not use advertising cookies or sell data to anyone.</p>
+      <Fragment set:html={comment('CLIENT: fonts load from Fontshare and Google Fonts until they are self-hosted. Remove the next paragraph once fonts are self-hosted.')} />
+      <p>The site loads its fonts from Fontshare and Google Fonts. Those services receive your IP address when the page loads, under their own privacy policies.</p>
+
+      <h2>Why we collect it</h2>
+      <p>We use your details to answer your service request: to call or text you back, schedule a visit, give you a price, do the work, and follow up. We also keep a record of past requests so we have a service history for your address.</p>
+
+      <h2>Text messages</h2>
+      <p>When you send the form, two things happen automatically:</p>
+      <ul>
+        <li>The owner gets a text with your name, phone number, and what you wrote.</li>
+        <li>You get one automatic text confirming we received your request.</li>
+      </ul>
+      <p>After that, we may call or text you about this request. We do not send marketing texts unless you ask for them. Message frequency depends on your request. Message and data rates may apply. Reply STOP to stop texts at any time, or HELP for help.</p>
+      <p>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text opt-in data and consent are not shared with anyone else.</p>
+
+      <h2>Where your information is stored</h2>
+      <p>Form requests are sent through {form.smsProvider} to deliver the texts, and logged in a private Google Sheet that only {business.name} can open. Those providers process the data for us and are not allowed to use it for their own purposes.</p>
+
+      <h2>How long we keep it</h2>
+      <p>{legal.retention}</p>
+
+      <h2>Your choices</h2>
+      <p>You can ask us what information we have about you, ask us to correct it, or ask us to delete it. Call <a href={contact.phoneHref}>{contact.phoneDisplay}</a>{contact.email && <> or email <a href={contact.emailHref}>{contact.email}</a></>}. To stop texts, reply STOP to any message from us.</p>
+
+      <h2>Children</h2>
+      <p>This site is for adults arranging service on a home or building. We do not knowingly collect information from children under 13.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If we change how we handle your information, we will update this page and the date at the top.</p>
+
+      <h2>Contact</h2>
+      <p>{business.legalName}<br>{contact.street && <>{contact.street}<br></>}{contact.cityLine}<br><a href={contact.phoneHref}>{contact.phoneDisplay}</a>{contact.email && <><br><a href={contact.emailHref}>{contact.email}</a></>}</p>
+      <p>See also our <a href={url('terms/')}>Terms</a>.</p>
+    </article>
+  </div>
+</Base>

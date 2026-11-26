@@ -1,0 +1,28 @@
+---
+// Scrolling strip under the hero. Data: site.json marquee. Pause button and reduced-motion handling are in site.js and site.css.
+import { site, url, comment } from '../lib/site';
+
+const { marquee, business, area } = site;
+const items: { name: string; logo: string }[] = marquee.items;
+---
+{items.length > 0 && (
+  <section class="marquee" aria-label={marquee.label} data-marquee>
+    <div class="wrap marquee-head">
+      <p class="mono">{marquee.label}</p>
+      <span class="marquee-rule" aria-hidden="true"></span>
+      <p class="mono marquee-meta">{business.yearFounded && `Since ${business.yearFounded} · `}{area.towns.length} towns · {area.region}</p>
+      <button class="marquee-toggle mono" type="button" aria-pressed="false" data-marquee-toggle>Pause</button>
+    </div>
+    <Fragment set:html={comment('CLIENT: list brands the shop really installs and services, or client logos with permission ({ "name", "logo": "assets/img/logo.svg" }).')} />
+    <div class="marquee-viewport">
+      <div class="marquee-track">
+        <ul class="marquee-list">
+          {items.map((x) => <li>{x.logo ? <img src={url(x.logo)} alt={x.name} height="28" loading="lazy"> : x.name}</li>)}
+        </ul>
+        <ul class="marquee-list" aria-hidden="true">
+          {items.map((x) => <li>{x.logo ? <img src={url(x.logo)} alt="" height="28" loading="lazy"> : x.name}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+)}

@@ -1,0 +1,58 @@
+---
+// Services hub: every enabled service, grouped by site.json serviceGroups.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CallCtas from '../../components/CallCtas.astro';
+import Photo from '../../components/Photo.astro';
+import RequestBand from '../../components/RequestBand.astro';
+import { site, url } from '../../lib/site';
+import { pad } from '../../lib/prepare';
+
+const { area, contact, business, servicesPage, serviceGroups, photos } = site;
+const crumbs = [{ label: 'Services' }];
+---
+<Base
+  key="services"
+  title={`Heating, Boilers and AC Services in ${area.primaryTown}, ${contact.state} | ${business.name}`}
+  description={`Boiler and steam heat repair, furnaces, heat pumps, ductless mini-splits, PTAC, and central air in ${area.summary}. Written price before work starts.`}
+  section="services"
+  hasForm
+  crumbs={crumbs}
+  schema={['business', 'services', 'breadcrumb']}
+>
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap page-head-grid">
+      <div>
+        <Crumbs items={crumbs} />
+        <p class="eyebrow">Services</p>
+        <h1 class="display" id="page-title">{servicesPage.h1}</h1>
+        <p class="lead">{servicesPage.lead}</p>
+        <CallCtas />
+      </div>
+      <div>
+        <Photo photo={photos.services} />
+      </div>
+    </div>
+  </section>
+
+  {serviceGroups.map((g: any, i: number) => (
+    <section class:list={['section', { 'band-alt': g.alt }]} id={g.id} aria-labelledby={`group-${g.id}`}>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="idx">{pad(i + 1)}</span> {g.name}</p>
+            <h2 class="display h2" id={`group-${g.id}`}>{g.title}</h2>
+          </div>
+          <p class="lead">{g.intro}</p>
+        </div>
+        <ul class="path-list rows">
+          {g.items.map((s: any) => (
+            <li><a href={url(s.url)}><span class="idx mono">{s.num}</span><span class="t">{s.name}{s.urgent && <span class="urgent-tag mono">Call first</span>}</span><span class="d">{s.short}</span><span class="go mono" aria-hidden="true">Details</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <RequestBand />
+</Base>

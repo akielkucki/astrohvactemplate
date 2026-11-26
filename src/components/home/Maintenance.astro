@@ -1,0 +1,40 @@
+---
+// Maintenance plan with a price card. Data: site.json plan. Leave plan.price empty until the client confirms it.
+import { site, comment } from '../../lib/site';
+import { pad } from '../../lib/prepare';
+
+interface Props {
+  idx?: string;
+}
+
+const { idx = '06' } = Astro.props;
+const { plan, contact } = site;
+---
+<section class="section on-ink" id="maintenance" aria-labelledby="plan-title">
+  <div class="wrap plan-grid">
+    <div>
+      <p class="eyebrow"><span class="idx">{idx}</span> Maintenance</p>
+      <h2 class="display h2" id="plan-title">{plan.title}</h2>
+      <p class="lead">{plan.intro}</p>
+      <ul class="plan-list">
+        {plan.includesAll.map((x: string, i: number) => <li><span class="idx mono">{pad(i + 1)}</span><span>{x}</span></li>)}
+      </ul>
+    </div>
+    <div class="price-card">
+      <p class="k mono">This year's rate</p>
+      {plan.price ? (
+        <>
+          <p class="price">{plan.price}</p>
+          <p class="price-unit">{plan.priceUnit}</p>
+        </>
+      ) : (
+        <>
+          <Fragment set:html={comment('CLIENT: set plan.price in site.json when the client confirms it.')} />
+          <p class="price-ask">{plan.priceFallback}</p>
+        </>
+      )}
+      <a class="btn btn-primary btn-lg" href="#request" data-topic="Maintenance">{plan.cta}</a>
+      <p class="fine">Picks Maintenance on the form for you. Or call <a class="text-link" href={contact.phoneHref}>{contact.phoneDisplay}</a>.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+// Real Google reviews. Hidden until site.json reviews.items has entries. Never invent quotes.
+import { site, comment } from '../../lib/site';
+
+const { reviews, hasReviews } = site;
+---
+{hasReviews ? (
+  <section class="section band-alt" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Reviews</p>
+          <h2 class="display h2" id="reviews-title">What customers wrote on Google.</h2>
+        </div>
+        {reviews.google?.url && <p class="lead"><a class="text-link" href={reviews.google.url}>Read every review on Google</a></p>}
+      </div>
+      <ul class="reviews-list">
+        {reviews.items.map((r: any) => (
+          <li class="review"><blockquote>{r.quote}</blockquote><p class="who mono">{r.name}, {r.town}{r.sample && ' · Sample'}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+) : (
+  <Fragment set:html={comment('CLIENT: paste 3 to 6 real Google reviews into reviews.items in site.json ({ "quote", "name", "town" }), then this section renders. Do not invent quotes.')} />
+)}

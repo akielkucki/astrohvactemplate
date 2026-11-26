@@ -1,0 +1,84 @@
+---
+// One page per town in site.json "area.groups" (unless area.townPages is false or the town has "page": false).
+// Add "homes" or "note" to a town there to give its page local detail.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CallCtas from '../../components/CallCtas.astro';
+import RequestBand from '../../components/RequestBand.astro';
+import { site, url, comment } from '../../lib/site';
+
+export function getStaticPaths() {
+  return site.area.towns.filter((t: any) => t.hasPage).map((item: any) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { area, contact, business, hours, services } = site;
+const crumbs = [{ label: 'Service areas', href: 'areas/' }, { label: item.name }];
+---
+<Base
+  key="area"
+  title={`Heating and AC Repair in ${item.name}, ${contact.state} | ${business.name}`}
+  description={`Boiler, furnace, heat pump, and AC repair in ${item.name}, ${contact.state}. ${business.name} covers ${item.groupName}. Call ${contact.phoneDisplay}.`}
+  section="areas"
+  hasForm
+  crumbs={crumbs}
+  schema={['business', 'breadcrumb']}
+  item={item}
+>
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <p class="eyebrow">Service area · {item.groupName}</p>
+      <h1 class="display" id="page-title">Heating and AC repair in {item.name}, {contact.state}.</h1>
+      <p class="lead">{item.intro}</p>
+      <CallCtas label={`Request service in ${item.name}`} />
+      <p class="hero-meta mono">{hours.display} · Written price before work starts</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="homes-title">
+    <div class="wrap detail-grid">
+      <div>
+        <p class="eyebrow">Local homes</p>
+        <h2 class="display h2" id="homes-title">What we work on in {item.name}.</h2>
+        {item.homes ? (
+          <p class="lead">{item.homes}</p>
+        ) : (
+          <>
+            <p class="lead">{area.buildingTypes}</p>
+            <Fragment set:html={comment(`CLIENT: add a "homes" line for ${item.name} in site.json (housing stock, common systems). Only what the client confirms.`)} />
+          </>
+        )}
+        {item.note ? (
+          <p class="town-note">{item.note}</p>
+        ) : (
+          <Fragment set:html={comment(`CLIENT: optional "note" for ${item.name}: a real local detail, like a neighborhood the shop works in often.`)} />
+        )}
+      </div>
+      <div>
+        <p class="eyebrow">Nearby towns we also cover</p>
+        <ul class="path-list compact">
+          {item.nearby.map((t: any) => <li>{t.hasPage ? <a href={url(t.url)}><span class="t">{t.name}</span></a> : <span class="t">{t.name}</span>}</li>)}
+        </ul>
+        <p class="town-more"><a class="text-link" href={url('areas/')}>All service areas</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-alt" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Services in {item.name}</p>
+          <h2 class="display h2" id="svc-title">What we fix in {item.name}.</h2>
+        </div>
+        <p class="lead">Heating comes first in winter. Every job starts with a diagnosis and a written price.</p>
+      </div>
+      <ul class="path-list rows">
+        {services.map((s: any) => <li><a href={url(s.url)}><span class="idx mono">{s.num}</span><span class="t">{s.name}</span><span class="d">{s.short}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <RequestBand />
+</Base>

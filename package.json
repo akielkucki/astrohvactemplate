@@ -1,0 +1,19 @@
+{
+  "name": "astrohvactemplate",
+  "version": "1.0.0",
+  "description": "Astro HVAC lead site template. Swap business details in site.json and resources.json, build to static HTML, CSS, and JS.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  }
+}

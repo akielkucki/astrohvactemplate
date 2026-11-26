@@ -1,0 +1,79 @@
+---
+// One page per article in resources.json. Edit the copy there, not here.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Closing from '../../components/Closing.astro';
+import { site, url, requestHref } from '../../lib/site';
+
+export function getStaticPaths() {
+  return site.resources.articles.map((item: any) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { business, contact, hours } = site;
+const crumbs = [{ label: 'Resources', href: 'resources/' }, { label: item.menuTitle }];
+const request = requestHref(false);
+---
+<Base
+  key="resource"
+  title={`${item.menuTitle} | ${business.name}`}
+  description={item.summary}
+  section="resources"
+  crumbs={crumbs}
+  schema={['business', 'article', 'breadcrumb']}
+  item={item}
+>
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <p class="eyebrow">{item.groupName} · {item.readTime}</p>
+      <h1 class="display article-h1" id="page-title">{item.title}</h1>
+      <p class="lead">{item.summary}</p>
+      {item.updated && <p class="hero-meta mono">Updated {item.updated} · {business.name}</p>}
+    </div>
+  </section>
+
+  <div class="wrap article-grid">
+    <article class="prose article-body">
+      {item.sections.map((s: any) => (
+        <>
+          <h2>{s.h}</h2>
+          {s.p.map((p: string) => <p>{p}</p>)}
+          {s.list.length > 0 && <ul>{s.list.map((x: string) => <li>{x}</li>)}</ul>}
+        </>
+      ))}
+      {item.whenToCall && (
+        <div class="callout">
+          <p class="mono">When to call</p>
+          <p>{item.whenToCall}</p>
+        </div>
+      )}
+    </article>
+    <aside class="article-aside" aria-label="Get help and related pages">
+      <div class="aside-box on-ink">
+        <p class="mono">Need a tech?</p>
+        <p class="aside-phone"><a href={contact.phoneHref}>{contact.phoneDisplay}</a></p>
+        <p class="aside-hours">{hours.display}</p>
+        <a class="btn btn-primary btn-block" href={request}>Request service</a>
+      </div>
+      {item.serviceLinks.length > 0 && (
+        <>
+          <p class="eyebrow">Related services</p>
+          <ul class="path-list compact">
+            {item.serviceLinks.map((s: any) => <li><a href={url(s.url)}><span class="t">{s.name}</span></a></li>)}
+          </ul>
+        </>
+      )}
+      {item.siblings.length > 0 && (
+        <>
+          <p class="eyebrow">More in {item.groupName}</p>
+          <ul class="path-list compact">
+            {item.siblings.map((a: any) => <li><a href={url(a.url)}><span class="t">{a.menuTitle}</span></a></li>)}
+          </ul>
+        </>
+      )}
+    </aside>
+  </div>
+
+  <Closing requestHref={request} />
+</Base>

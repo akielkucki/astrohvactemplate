@@ -1,0 +1,50 @@
+---
+import { site, url } from '../lib/site';
+
+const { business, contact, hours } = site;
+const pages = [
+  { label: 'Home', href: '' },
+  { label: 'Services', href: 'services/' },
+  { label: 'Service areas', href: 'areas/' },
+  { label: 'Resources', href: 'resources/' },
+  { label: 'Contact', href: 'contact/' },
+  { label: 'Privacy policy', href: 'privacy/' },
+  { label: 'Terms', href: 'terms/' },
+];
+---
+<footer class="site-footer on-ink">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand"><span class="brand-mark" aria-hidden="true"></span>{business.name}</p>
+        <p class="footer-tag">{business.tagline}</p>
+        <address class="footer-nap">
+          {business.name}<br>
+          {contact.street && <>{contact.street}<br></>}
+          {contact.cityLine}<br>
+          <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+        </address>
+      </div>
+      <div>
+        <h2 class="mono">Reach us</h2>
+        <ul>
+          <li><a class="phone-big" href={contact.phoneHref}>Call {contact.phoneDisplay}</a></li>
+          {contact.smsHref && <li><a href={contact.smsHref}>Text us</a></li>}
+          {contact.email && <li><a href={contact.emailHref}>{contact.email}</a></li>}
+          <li><p>{hours.display}</p></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Pages</h2>
+        <ul>
+          {pages.map((p) => <li><a href={url(p.href)}>{p.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom mono">
+      <p>&copy; {site.year} {business.legalName}</p>
+      {business.license && <p>{business.licenseLabel}: {business.license}</p>}
+      {site.site.credit && <p>{site.site.credit}</p>}
+    </div>
+  </div>
+</footer>

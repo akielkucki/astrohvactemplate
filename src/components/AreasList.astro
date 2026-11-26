@@ -1,0 +1,17 @@
+---
+// Towns by group, linked to their town pages. Data: site.json area.groups.
+import { site, url, comment } from '../lib/site';
+
+const { area } = site;
+---
+<Fragment set:html={comment('CLIENT: list only towns the client confirms they serve (area.groups in site.json).')} />
+<div class="areas-grid">
+  {area.groups.map((g: any) => (
+    <div class="area-group" id={g.slug}>
+      <h3 class="mono">{g.name}</h3>
+      <ul>
+        {g.towns.map((t: any) => <li>{t.hasPage ? <a href={url(t.url)}>{t.name}</a> : t.name}</li>)}
+      </ul>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,45 @@
+---
+// Three recent jobs: the first one large, two stacked beside it. Data: site.json projects, projectsSection.
+import Photo from '../Photo.astro';
+import { site, url, comment } from '../../lib/site';
+
+interface Props {
+  idx?: string;
+}
+
+const { idx = '01' } = Astro.props;
+const { projects, projectsSection, projectsSample } = site;
+---
+{projects.length > 0 ? (
+  <section class="section projects" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="idx">{idx}</span> Recent work</p>
+          <h2 class="display h2" id="work-title">{projectsSection.title}</h2>
+        </div>
+        <p class="lead">{projectsSection.intro}{projectsSample && <> <span class="sample-tag mono">Sample projects</span></>}</p>
+      </div>
+      <div class="projects-grid">
+        {projects.map((p: any) => (
+          <article class="project">
+            <Photo photo={p.photo} />
+            <div class="project-body">
+              <p class="mono project-tag">{p.tag}{p.town && ` · ${p.town}`}</p>
+              <h3>{p.title}</h3>
+              <p class="project-summary">{p.summary}</p>
+              {p.facts.length > 0 && (
+                <dl class="project-facts">
+                  {p.facts.map((f: any) => <div><dt class="mono">{f.k}</dt><dd>{f.v}</dd></div>)}
+                </dl>
+              )}
+              {p.serviceLink && <a class="text-link" href={url(p.serviceLink.url)}>{p.serviceLink.name}</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+) : (
+  <Fragment set:html={comment('CLIENT: add 3 real recent jobs to "projects" in site.json (photo, town, what was done).')} />
+)}

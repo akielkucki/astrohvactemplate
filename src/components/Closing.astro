@@ -1,0 +1,24 @@
+---
+// Dark call band at the bottom of a page. Copy: site.json closing (seasonal).
+import IconPhone from './icons/IconPhone.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  requestHref: string;
+}
+
+const { requestHref } = Astro.props;
+const { closing, contact } = site;
+---
+<section class="closing" aria-labelledby="closing-title">
+  <div class="wrap closing-row">
+    <div>
+      <h2 class="display" id="closing-title">{closing.title}</h2>
+      <p>{closing.body}</p>
+    </div>
+    <div class="hero-ctas">
+      <a class="btn btn-primary btn-lg" href={contact.phoneHref}><IconPhone />Call {contact.phoneDisplay}</a>
+      <a class="btn btn-ghost btn-lg" href={requestHref}>Request a callback</a>
+    </div>
+  </div>
+</section>

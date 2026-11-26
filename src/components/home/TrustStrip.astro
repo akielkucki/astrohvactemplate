@@ -1,0 +1,15 @@
+---
+// Dark strip: established year, license, COI, certifications, hours. Built from site.json business and hours (plus trustExtra).
+import { site } from '../../lib/site';
+
+const { trust } = site;
+---
+<section class="trust on-ink" aria-label="Licensing, insurance, and hours">
+  <div class="wrap">
+    <ul class="trust-list">
+      {trust.map((t: any) => (
+        <li class="trust-item"><span class="k mono">{t.label}</span><span class="v">{t.href ? <a href={t.href}>{t.value}</a> : t.value}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>

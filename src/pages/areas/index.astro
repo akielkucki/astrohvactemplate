@@ -1,0 +1,43 @@
+---
+// Service areas hub: every town by group. Data: site.json area, areasPage.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CallCtas from '../../components/CallCtas.astro';
+import AreasList from '../../components/AreasList.astro';
+import RequestBand from '../../components/RequestBand.astro';
+import { site } from '../../lib/site';
+
+const { area, contact, business, areasPage } = site;
+const crumbs = [{ label: 'Service areas' }];
+---
+<Base
+  key="areas"
+  title={`HVAC Service Areas: ${area.region} and Nearby | ${business.name}`}
+  description={`${business.name} serves ${area.summary}. See every town we cover, then call ${contact.phoneDisplay} or send a 3-field form.`}
+  section="areas"
+  hasForm
+  crumbs={crumbs}
+  schema={['business', 'breadcrumb']}
+>
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <p class="eyebrow">Service areas</p>
+      <h1 class="display" id="page-title">{areasPage.h1}</h1>
+      <p class="lead">{areasPage.lead}</p>
+      <CallCtas />
+    </div>
+  </section>
+
+  <section class="section areas" aria-label="Towns we cover">
+    <div class="wrap">
+      <AreasList />
+      <div class="areas-note">
+        <p class="mono">Building types</p>
+        <p>{area.buildingTypes}</p>
+      </div>
+    </div>
+  </section>
+
+  <RequestBand />
+</Base>

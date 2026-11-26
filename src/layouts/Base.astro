@@ -1,0 +1,86 @@
+---
+// Page shell: head, schema, header, footer, mobile dock, and the site script.
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Dock from '../components/Dock.astro';
+import { site, url, abs, requestHref, comment, type Crumb, type FaqItem } from '../lib/site';
+import { schemaFor, type SchemaKey } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Added to <body> as page-<key>. */
+  key: string;
+  /** Which mega menu trigger to mark as current: "services", "areas", or "resources". */
+  section?: string;
+  /** True when the page has the request form (#request). Header and dock buttons then jump to it. */
+  hasForm?: boolean;
+  /** Breadcrumbs after Home. Leave href off the last one. */
+  crumbs?: Crumb[];
+  schema?: SchemaKey[];
+  faq?: FaqItem[];
+  item?: Record<string, any> | null;
+}
+
+const { title, description, key, section = '', hasForm = false, crumbs = [], schema = [], faq = [], item = null } = Astro.props;
+const { business, demo } = site;
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = site.site.url + path;
+const isHome = key === 'index';
+const fullCrumbs = isHome
+  ? []
+  : [{ label: 'Home', href: '' }, ...crumbs].map((c) => ({ ...c, abs: c.href == null ? canonical : abs(c.href) }));
+const schemaJson = schemaFor(schema, site, { isHome, canonical, item, faq, crumbs: fullCrumbs });
+const request = requestHref(hasForm);
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{demo.enabled && <meta name="robots" content="noindex, nofollow">}
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={business.name}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:locale" content={site.site.locale}>
+{site.site.ogImageUrl ? (
+  <>
+    <meta property="og:image" content={site.site.ogImageUrl}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+  </>
+) : (
+  <Fragment set:html={comment('CLIENT: OG image 1200x630. Use a real job photo, then set site.ogImage in site.json.')} />
+)}
+<link rel="icon" href={url('favicon.svg')} type="image/svg+xml">
+<Fragment set:html={comment('Fonts: Satoshi from Fontshare, JetBrains Mono from Google Fonts. Self-host both before launch if you can (see README).')} />
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
+{schemaJson && <script type="application/ld+json" is:inline set:html={schemaJson} />}
+</head>
+<body class={`page-${key}`}>
+<a class="skip-link" href={hasForm ? '#request' : '#main'}>{hasForm ? 'Skip to request form' : 'Skip to main content'}</a>
+{demo.enabled && <div class="demo-bar"><p class="wrap mono">{demo.label}</p></div>}
+<Header section={section} isContact={key === 'contact'} requestHref={request} />
+<main id="main">
+  <slot />
+</main>
+<Footer />
+<Dock requestHref={request} />
+<script>
+  import '../scripts/site.js';
+</script>
+</body>
+</html>

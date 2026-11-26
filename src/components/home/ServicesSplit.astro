@@ -1,0 +1,52 @@
+---
+// Two paths: repair (ink, call first) and install (light, quote). Lists services where "home" is not false.
+import IconPhone from '../icons/IconPhone.astro';
+import { site, url } from '../../lib/site';
+
+interface Props {
+  idx?: string;
+}
+
+const { idx = '03' } = Astro.props;
+const { servicesSection, servicesRepair, servicesInstall, contact } = site;
+---
+<section id="services" aria-labelledby="services-title">
+  <div class="wrap services-intro">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="idx">{idx}</span> Services</p>
+        <h2 class="display h2" id="services-title">{servicesSection.title}</h2>
+      </div>
+      <p class="lead">{servicesSection.intro} <a class="text-link" href={url('services/')}>See all services</a></p>
+    </div>
+  </div>
+  <div class="paths">
+    <div class="path path-repair on-ink">
+      <div class="path-inner">
+        <h3>{servicesSection.repair.title}</h3>
+        <ul class="path-list">
+          {servicesRepair.map((s: any) => (
+            <li><a href={url(s.url)}><span class="idx mono">{s.homeNum}</span><span class="t">{s.homeName}{s.urgent && <span class="urgent-tag mono">Call first</span>}</span><span class="d">{s.short}</span></a></li>
+          ))}
+        </ul>
+        <div class="path-ctas">
+          <a class="btn btn-primary" href={contact.phoneHref}><IconPhone />Call {contact.phoneDisplay}</a>
+          <a class="btn btn-ghost-dark" href="#request">Request a callback</a>
+        </div>
+      </div>
+    </div>
+    <div class="path path-install">
+      <div class="path-inner">
+        <h3>{servicesSection.install.title}</h3>
+        <ul class="path-list">
+          {servicesInstall.map((s: any) => (
+            <li><a href={url(s.url)}><span class="idx mono">{s.homeNum}</span><span class="t">{s.homeName}</span><span class="d">{s.short}</span></a></li>
+          ))}
+        </ul>
+        <div class="path-ctas">
+          <a class="btn btn-ink" href="#request" data-topic={servicesSection.install.topic}>{servicesSection.install.cta}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+---
+// Two phone screens: the text the owner gets and the auto-reply. Copy: site.json "sms". site.js fills the owner text live as the form is typed.
+import { site } from '../lib/site';
+
+const { sms, business } = site;
+---
+<div class="sms-demo">
+  <div class="sms-demo-head">
+    <p class="eyebrow">What happens when you hit send</p>
+    <p class="mono sms-note" data-sms-label>{sms.label}</p>
+  </div>
+  <div class="sms-pair">
+    <figure class="sms">
+      <div class="sms-screen">
+        <p class="sms-top mono"><span>Text message</span><span>Now</span></p>
+        <p class="sms-from">{sms.ownerFrom}</p>
+        <p
+          class="sms-bubble"
+          data-sms-owner
+          data-template={sms.ownerTemplate}
+          data-sample-name={sms.sample?.name}
+          data-sample-phone={sms.sample?.phone}
+          data-sample-issue={sms.sample?.issue}
+        >{sms.ownerSample}</p>
+      </div>
+      <figcaption class="mono">What the owner sees</figcaption>
+    </figure>
+    <figure class="sms">
+      <div class="sms-screen">
+        <p class="sms-top mono"><span>Text message</span><span>Now</span></p>
+        <p class="sms-from">{business.name}</p>
+        <p class="sms-bubble">{sms.autoReply}</p>
+      </div>
+      <figcaption class="mono">What you get back</figcaption>
+    </figure>
+  </div>
+</div>

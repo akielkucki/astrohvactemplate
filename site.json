@@ -1,0 +1,734 @@
+{
+  "demo": {
+    "enabled": true,
+    "label": "MainStreetLander demo. Sample business, phone number, and details. Not a real company."
+  },
+
+  "season": "auto",
+
+  "site": {
+    "url": "https://www.example.com",
+    "locale": "en_US",
+    "ogImage": "",
+    "credit": "Site by MainStreetLander"
+  },
+
+  "business": {
+    "name": "Fieldstone Heating & Air",
+    "legalName": "Fieldstone Heating & Air LLC",
+    "tagline": "Heating, boilers, and AC for houses and small buildings in Central Bucks County.",
+    "yearFounded": "2011",
+    "license": "PA HIC #PA000000",
+    "licenseLabel": "PA home improvement registration",
+    "insured": true,
+    "coi": true,
+    "epa608": true,
+    "nate": false
+  },
+
+  "contact": {
+    "phone": "+12155550142",
+    "phoneDisplay": "(215) 555-0142",
+    "sms": "+12155550142",
+    "email": "office@example.com",
+    "street": "123 Example Road",
+    "city": "Doylestown",
+    "state": "PA",
+    "stateName": "Pennsylvania",
+    "zip": "18901",
+    "responseNote": "We answer calls during business hours. Texts and form requests get a reply the same day, usually within the hour."
+  },
+
+  "hours": {
+    "display": "Mon to Sat, 8 am to 6 pm",
+    "short": "Mon–Sat 8–6",
+    "schema": ["Mo-Sa 08:00-18:00"],
+    "allDay": false
+  },
+
+  "area": {
+    "primaryTown": "Doylestown",
+    "region": "Central Bucks County",
+    "summary": "Doylestown and Central Bucks County, plus parts of Lower Bucks and Montgomery County",
+    "intro": "We work out of {{contact.city}} and cover the towns below. Not on the list? Call {{contact.phoneDisplay}}. If we can't get there, we will tell you who can.",
+    "buildingTypes": "Single-family homes, twins, stone farmhouses, small apartment buildings, and light commercial spaces.",
+    "townPages": true,
+    "townIntro": "{{business.name}} repairs and replaces boilers, furnaces, heat pumps, and AC in {town} and across {group}. Call {{contact.phoneDisplay}} or send the form, and you get a text back.",
+    "groups": [
+      {
+        "name": "Central Bucks",
+        "towns": [
+          {
+            "name": "Doylestown",
+            "homes": "Victorian twins and stone houses near the borough center, and newer single-family neighborhoods in the township. Plenty of them still heat with steam or hot-water boilers."
+          },
+          "Doylestown Township", "Buckingham", "Plumstead", "New Britain", "Chalfont", "Warrington", "Warwick", "Jamison"
+        ]
+      },
+      {
+        "name": "Lower and Middle Bucks",
+        "towns": [
+          {
+            "name": "Warminster",
+            "homes": "Mostly postwar single-family homes and twins, many with gas furnaces and central air that are reaching replacement age."
+          },
+          "Ivyland", "Northampton", "Richboro", "Holland",
+          {
+            "name": "Newtown",
+            "homes": "Older homes in the borough and newer developments around it, with a mix of boilers, furnaces, and heat pumps."
+          },
+          "Wrightstown"
+        ]
+      },
+      {
+        "name": "Montgomery County",
+        "towns": [
+          "Montgomeryville", "Horsham", "Hatboro", "North Wales",
+          {
+            "name": "Lansdale",
+            "homes": "Older twins and rowhomes near Main Street and single-family homes farther out, many on hot-water heat."
+          },
+          "Colmar"
+        ]
+      }
+    ]
+  },
+
+  "nav": {
+    "services": {
+      "label": "Services",
+      "hub": "services/",
+      "ctaLabel": "Not sure which one?",
+      "ctaText": "Tell us what the system is doing. We will figure out which of these it is and send the right tech.",
+      "ctaButton": "All services"
+    },
+    "areas": {
+      "label": "Areas",
+      "hub": "areas/",
+      "ctaLabel": "Not on the list?",
+      "ctaText": "Call {{contact.phoneDisplay}}. If we can't get to you, we will tell you who can.",
+      "ctaButton": "All service areas"
+    },
+    "resources": {
+      "label": "Resources",
+      "hub": "resources/",
+      "ctaLabel": "Homeowner guides",
+      "ctaText": "Short, plain answers to the questions we hear on service calls.",
+      "ctaButton": "All resources"
+    }
+  },
+
+  "areasPage": {
+    "h1": "Heating and AC service in {{area.primaryTown}} and the towns around it.",
+    "lead": "{{area.intro}}"
+  },
+
+  "seasonal": {
+    "winter": {
+      "hero": {
+        "eyebrow": "Heating and boiler repair in {{area.primaryTown}}, {{contact.state}}",
+        "h1": ["No heat in {{area.primaryTown}}?", "We answer the phone."],
+        "support": "Licensed HVAC for houses and small buildings in {{area.region}}. You get a price in writing before work starts.",
+        "note": "Heating season runs November through March. Plenty of no-heat calls turn out to be a tripped switch or an empty oil tank.",
+        "noteLink": { "label": "No heat? Five things to check before you call", "href": "resources/no-heat-checklist/" }
+      },
+      "sms": {
+        "sample": {
+          "name": "Jordan",
+          "phone": "215-555-0134",
+          "issue": "No heat, boiler making a banging noise, Warminster."
+        },
+        "autoReply": "This is {{business.name}}. We got your request and will text or call shortly. If you have no heat now, call {{contact.phoneDisplay}}."
+      },
+      "closing": {
+        "title": "No heat right now?",
+        "body": "Call {{contact.phoneDisplay}}. If we miss you, leave your address and we will call back."
+      }
+    },
+    "summer": {
+      "hero": {
+        "eyebrow": "AC and mini-split repair in {{area.primaryTown}}, {{contact.state}}",
+        "h1": ["AC out in {{area.primaryTown}}?", "We answer the phone."],
+        "support": "Licensed HVAC for houses and small buildings in {{area.region}}. Central air, ductless, and PTAC. You get a price in writing before work starts.",
+        "note": "Before the first hot week, check the filter and clear the outdoor unit. A lot of no-cooling calls start there.",
+        "noteLink": { "label": "AC running but not cooling: what to check", "href": "resources/ac-not-cooling/" }
+      },
+      "sms": {
+        "sample": {
+          "name": "Jordan",
+          "phone": "215-555-0134",
+          "issue": "AC running but blowing warm air, Chalfont."
+        },
+        "autoReply": "This is {{business.name}}. We got your request and will text or call shortly. If this is urgent, call {{contact.phoneDisplay}}."
+      },
+      "closing": {
+        "title": "AC quit on a hot day?",
+        "body": "Call {{contact.phoneDisplay}}. If we miss you, leave your address and we will call back."
+      }
+    }
+  },
+
+  "form": {
+    "endpoint": "",
+    "title": "Request service in 30 seconds.",
+    "button": "Text me back",
+    "microcopy": "The owner gets a text instantly. You get an automatic text confirming we received this.",
+    "chips": ["No heat", "Boiler problem", "AC / cooling", "Install quote", "Maintenance", "Something else"],
+    "issuePlaceholder": "Radiators upstairs are cold, boiler is making noise",
+    "showEmail": false,
+    "consentCheckbox": false,
+    "consentText": "By sending, you agree to get texts from {{business.name}} about this request. Msg and data rates may apply. Reply STOP to opt out.",
+    "smsProvider": "our text-message provider"
+  },
+
+  "sms": {
+    "label": "Sample texts. Fictional name and number.",
+    "ownerFrom": "Lead alert",
+    "ownerTemplate": "New lead: {name}, {phone}. \"{issue}\""
+  },
+
+  "servicesSection": {
+    "title": "Repairs when it breaks. Installs when you plan ahead.",
+    "intro": "Heating comes first from November through March. Tap a service for the common problems we fix, or call {{contact.phoneDisplay}} if you are not sure which one you need.",
+    "repair": {
+      "title": "When something breaks."
+    },
+    "install": {
+      "title": "When you are planning ahead.",
+      "cta": "Ask for an install quote",
+      "topic": "Install quote"
+    }
+  },
+
+  "servicesPage": {
+    "h1": "Heating, boilers, and AC in {{area.primaryTown}} and {{area.region}}.",
+    "lead": "Winter work first: no-heat calls, boilers, steam, and furnaces. Then cooling, heat pumps, replacements, and the maintenance plan. You get a written price before any work starts."
+  },
+
+  "serviceGroups": [
+    {
+      "id": "heating",
+      "name": "Heating repair",
+      "title": "When the heat goes out.",
+      "intro": "Boilers, steam, furnaces, and heat pumps. No-heat calls come first."
+    },
+    {
+      "id": "cooling",
+      "name": "Cooling and heat pumps",
+      "title": "Cooling, ductless, and heat pumps.",
+      "intro": "Central air, mini-splits, heat pumps, and PTAC units, repaired or replaced."
+    },
+    {
+      "id": "replace",
+      "name": "Replace and maintain",
+      "title": "Replacements, controls, and upkeep.",
+      "intro": "New boilers, thermostats and zone controls, and the yearly plan that keeps it all running."
+    }
+  ],
+
+  "services": [
+    {
+      "id": "emergency",
+      "enabled": true,
+      "group": "heating",
+      "path": "repair",
+      "urgent": true,
+      "name": "Emergency no-heat and no-cooling",
+      "homeName": "Emergency no-heat",
+      "short": "No heat, no hot water, or a boiler that won't fire. These calls come first.",
+      "body": "If the house is cold, call. We ask a few questions on the phone to rule out the simple things, like a tripped service switch or an empty oil tank, then send a tech. You get a written price before any repair starts.",
+      "common": ["Boiler won't fire", "Furnace runs but blows cold air", "No hot water from an indirect tank"],
+      "signs": [
+        "The thermostat calls for heat and nothing happens",
+        "The boiler or furnace starts, then shuts off within a few minutes",
+        "Radiators or vents stay cold while the system runs",
+        "You smell gas. Leave the house first, then call your gas utility from outside."
+      ],
+      "faq": [
+        {
+          "q": "Do you take no-heat calls after hours?",
+          "a": "No-heat calls come first during business hours, {{hours.display}}. After hours, leave your address and a callback number and we will call you back first thing."
+        },
+        {
+          "q": "What should I check before I call?",
+          "a": "Make sure the thermostat is set to heat and has power, the service switch by the boiler or furnace is on, and the breaker has not tripped. If you heat with oil, check the tank gauge. Our no-heat checklist walks through it."
+        }
+      ],
+      "topic": "No heat"
+    },
+    {
+      "id": "boilers",
+      "enabled": true,
+      "group": "heating",
+      "path": "repair",
+      "name": "Boiler repair, steam and hot water",
+      "homeName": "Boiler repair",
+      "short": "Steam and hot-water boilers, gas and oil. Burners, circulators, zone valves, low-water cutoffs.",
+      "body": "Plenty of houses in Bucks County still heat with a boiler. We repair steam and hot-water boilers, gas and oil, and tell you plainly when a repair makes sense and when it does not.",
+      "common": ["Relief valve dripping", "Circulator pump failed", "Boiler short cycling"],
+      "signs": [
+        "Water dripping from the relief valve",
+        "The pressure gauge reads high, or close to zero",
+        "The burner fires and shuts off over and over",
+        "Some zones heat while others stay cold"
+      ],
+      "faq": [
+        {
+          "q": "Do you work on oil boilers and gas boilers?",
+          "a": "Yes. We repair and service both, including burners, controls, circulators, and zone valves."
+        },
+        {
+          "q": "Is my boiler worth repairing?",
+          "a": "Often, yes. A failed circulator or control is a normal repair. When the boiler itself is leaking or cracked, we tell you and give you a written price for both repair and replacement."
+        }
+      ],
+      "topic": "Boiler problem"
+    },
+    {
+      "id": "steam",
+      "enabled": true,
+      "group": "heating",
+      "path": "repair",
+      "name": "Steam heat and radiators",
+      "homeName": "Steam heat and radiators",
+      "short": "Knocking pipes, cold radiators, leaking vents, and uneven heat floor to floor.",
+      "body": "Steam systems work well when the basics are right: the water level, the pitch of the pipes, and working air vents. Most steam complaints come back to one of those three. We find which one and fix it.",
+      "common": ["Banging or knocking pipes", "Top-floor radiators stay cold", "Hissing or spitting vents"],
+      "signs": [
+        "Banging or hammering when the heat comes on",
+        "Radiators that heat on one floor but not another",
+        "Air vents that hiss, spit water, or never close",
+        "The water level in the sight glass jumps or disappears"
+      ],
+      "faq": [
+        {
+          "q": "Can banging steam pipes be fixed?",
+          "a": "Usually. Most banging comes from water trapped in pipes that lost their pitch, or a boiler water level set too high. Fixing the pitch or the level often stops it."
+        },
+        {
+          "q": "Do you replace radiator air vents?",
+          "a": "Yes. Worn main vents and radiator vents are a common cause of uneven heat, and replacing them is a quick fix."
+        }
+      ],
+      "topic": "Boiler problem"
+    },
+    {
+      "id": "furnaces",
+      "enabled": true,
+      "group": "heating",
+      "path": "repair",
+      "name": "Furnace and heat pump repair",
+      "homeName": "Furnaces and heat pumps",
+      "short": "Gas and oil furnaces, heat pumps, and the thermostats that run them.",
+      "body": "We service gas and oil furnaces, air-source heat pumps, and the controls that tie them together. If a heat pump is fighting a backup furnace, we sort out the settings so they take turns.",
+      "common": ["Ignitor or flame sensor failure", "Heat pump iced over", "Thermostat calls for heat, nothing happens"],
+      "signs": [
+        "The furnace runs but blows cool air",
+        "Short bursts of heat, then the burner shuts off",
+        "A heat pump covered in ice that does not clear",
+        "A burning smell that lasts past the first run of the season"
+      ],
+      "faq": [
+        {
+          "q": "Why does my furnace blow cold air?",
+          "a": "Common causes are a failed ignitor or flame sensor, a clogged filter tripping a safety switch, or a thermostat with the fan set to On. A tech can test each one in a single visit."
+        },
+        {
+          "q": "Is ice on my heat pump normal?",
+          "a": "A light frost that clears during the defrost cycle is normal. A thick block of ice that stays is not, and the unit should be checked."
+        }
+      ],
+      "topic": "No heat"
+    },
+    {
+      "id": "central-air",
+      "enabled": true,
+      "group": "cooling",
+      "path": "install",
+      "name": "Central air repair and replacement",
+      "homeName": "Air conditioning",
+      "short": "Repair and replacement of condensers, coils, and air handlers.",
+      "body": "We repair and replace condensers, evaporator coils, and air handlers. Before we suggest a new system, we check the simple failures first: capacitors, contactors, and a clogged condensate line.",
+      "common": ["Outdoor unit hums, fan won't spin", "Ice on the refrigerant line", "Water around the air handler"],
+      "signs": [
+        "The outdoor unit hums but the fan does not spin",
+        "Ice on the copper line or the indoor coil",
+        "Water around the air handler or furnace",
+        "Warm air from the vents while the system runs"
+      ],
+      "faq": [
+        {
+          "q": "Should I repair my AC or replace it?",
+          "a": "Check the age and the refrigerant. Many older systems use R-22, which is no longer produced, so a leak on one of those is often the point where replacement makes sense. We give you both prices in writing."
+        },
+        {
+          "q": "How often should central air be serviced?",
+          "a": "Once a year, ideally in spring before the first hot week."
+        }
+      ],
+      "topic": "AC / cooling"
+    },
+    {
+      "id": "mini-splits",
+      "enabled": true,
+      "group": "cooling",
+      "path": "install",
+      "name": "Ductless mini-splits",
+      "homeName": "Ductless mini-splits",
+      "short": "Heat and cooling for additions, finished attics, and rooms the ducts never reached.",
+      "body": "Ductless systems are the cleanest way to heat and cool an addition, a finished attic, or an older house with no ductwork. We size the system to the room, mount the heads where they make sense, and keep the line set tidy.",
+      "common": ["New install quote", "Indoor head dripping water", "Blinking error code"],
+      "signsTitle": "Where ductless makes sense",
+      "signs": [
+        "Additions, attics, and rooms the ductwork never reached",
+        "Older houses with radiators and no ducts for cooling",
+        "One room that is always too hot or too cold",
+        "Replacing window units"
+      ],
+      "faq": [
+        {
+          "q": "Can a mini-split heat in winter?",
+          "a": "Yes. Cold-climate models keep heating at low outdoor temperatures. In older houses we often pair them with the existing boiler for the coldest days."
+        },
+        {
+          "q": "How many indoor heads do I need?",
+          "a": "It depends on the rooms and how you use them, not square footage alone. We look at the layout and size each head to the room it serves."
+        }
+      ],
+      "topic": "Install quote"
+    },
+    {
+      "id": "heat-pumps",
+      "enabled": true,
+      "group": "cooling",
+      "path": "install",
+      "home": false,
+      "name": "Heat pump installation",
+      "homeName": "Heat pump installation",
+      "short": "Ducted and cold-climate ductless heat pumps, sized to the house.",
+      "body": "A heat pump heats and cools with one system. We install ducted heat pumps where the ductwork is in good shape and cold-climate ductless systems where it is not. We do a room-by-room load calculation first, so the system is sized to the house instead of guessed from square footage.",
+      "common": ["Replacing an old AC and furnace", "Adding heat pump heat to a boiler house", "Cold-climate system quote"],
+      "signsTitle": "Good fits for a heat pump",
+      "signs": [
+        "Your AC is due for replacement anyway",
+        "You heat with oil or propane and want a second heat source",
+        "You are finishing an attic or adding a room",
+        "You want one system for heating and cooling"
+      ],
+      "faq": [
+        {
+          "q": "Do heat pumps work in Pennsylvania winters?",
+          "a": "Cold-climate heat pumps are built for it and keep heating at low outdoor temperatures. Many homeowners keep the existing furnace or boiler as backup for the coldest nights."
+        },
+        {
+          "q": "Are there rebates for heat pumps?",
+          "a": "Federal, state, and utility programs change often. Ask when we quote and we will tell you what currently applies to your system."
+        }
+      ],
+      "topic": "Install quote"
+    },
+    {
+      "id": "ptac",
+      "enabled": true,
+      "group": "cooling",
+      "path": "install",
+      "name": "PTAC and through-the-wall units",
+      "homeName": "PTAC and through-the-wall",
+      "short": "Service and swaps for PTAC and sleeve units in apartments and small commercial spaces.",
+      "body": "PTAC and through-the-wall units are common in apartments, offices, and small commercial spaces. We service them, replace them with units that fit the existing sleeve, and send a COI to building management before the visit.",
+      "common": ["Unit runs but won't heat", "Loud or rattling fan", "Sleeve replacement"],
+      "signsTitle": "Common PTAC calls",
+      "signs": [
+        "A unit that runs but will not heat",
+        "A loud or rattling fan",
+        "Water dripping inside, below the unit",
+        "A building replacing several units at once"
+      ],
+      "faq": [
+        {
+          "q": "Can you replace a PTAC without changing the wall sleeve?",
+          "a": "Usually. Most replacements use a unit made to fit the existing sleeve. If the sleeve is damaged or an unusual size, we tell you before ordering."
+        },
+        {
+          "q": "Do you work with building management?",
+          "a": "Yes. We send a COI before the visit and coordinate access with the super or the manager."
+        }
+      ],
+      "topic": "AC / cooling"
+    },
+    {
+      "id": "boiler-replacement",
+      "enabled": true,
+      "group": "replace",
+      "path": "install",
+      "home": false,
+      "name": "Boiler replacement",
+      "homeName": "Boiler replacement",
+      "short": "New steam and hot-water boilers, gas or oil, sized to the house.",
+      "body": "When a boiler is leaking, cracked, or past saving, we replace it. We size the new boiler to the house and the radiators it actually has, not to the old boiler's nameplate, and we tell you which parts of the existing piping can stay.",
+      "common": ["Leaking cast-iron boiler", "Oil to gas conversion quote", "Replacing an oversized boiler"],
+      "signsTitle": "Signs it may be time",
+      "signs": [
+        "Water leaking from the boiler itself, not a valve",
+        "Repairs every season on the same unit",
+        "Rust or soot around the burner area",
+        "A boiler much larger than the house needs"
+      ],
+      "faq": [
+        {
+          "q": "How long does a boiler replacement take?",
+          "a": "Most residential replacements take one to two days. We schedule the work so the house is without heat for as little time as possible."
+        },
+        {
+          "q": "Do I need a permit?",
+          "a": "Often, depending on the township. We pull the permit when one is required and schedule the inspection."
+        }
+      ],
+      "topic": "Install quote"
+    },
+    {
+      "id": "thermostats",
+      "enabled": true,
+      "group": "replace",
+      "path": "install",
+      "home": false,
+      "name": "Thermostats and zone controls",
+      "homeName": "Thermostats and controls",
+      "short": "Smart thermostats, zone controls, and wiring that matches the system.",
+      "body": "Plenty of no-heat calls turn out to be controls: a dead thermostat, a loose wire, or a stuck zone valve. We install and repair thermostats and zone controls, and we check that a new smart thermostat works with your boiler, furnace, or heat pump before it goes on the wall.",
+      "common": ["Smart thermostat install", "Zone valve or zone panel failure", "Thermostat not talking to the system"],
+      "signsTitle": "Common controls problems",
+      "signs": [
+        "A blank thermostat screen",
+        "One zone heats all the time, or never",
+        "A new smart thermostat that never worked right",
+        "Heat pump and backup heat running at the same time"
+      ],
+      "faq": [
+        {
+          "q": "Will a smart thermostat work with my boiler?",
+          "a": "Most will, but some need an extra wire or an adapter. We check the wiring and the system type before installing."
+        },
+        {
+          "q": "Can you add zones to my house?",
+          "a": "Often. Hot-water systems can usually be zoned with valves or circulators. Steam systems are harder to zone, and we will explain the options."
+        }
+      ],
+      "topic": "Something else"
+    },
+    {
+      "id": "maintenance",
+      "enabled": true,
+      "group": "replace",
+      "path": "install",
+      "name": "Maintenance plan",
+      "homeName": "Maintenance plan",
+      "short": "Two seasonal visits and a written report on what we found.",
+      "body": "Two visits a year: heating in the fall, cooling in the spring. You get a written report of what we checked and what we found, so small problems get fixed before they turn into no-heat calls.",
+      "common": ["Fall boiler or furnace tune-up", "Spring AC check", "Filter sizes and reminders"],
+      "signsTitle": "What each visit covers",
+      "signs": [
+        "Burner or ignition cleaned and tested",
+        "Safety controls checked",
+        "Refrigerant pressures and coils checked in spring",
+        "A written report you keep"
+      ],
+      "faq": [
+        {
+          "q": "When should I schedule?",
+          "a": "Heating visits in early fall, cooling visits in spring. Booking before the first cold or hot week avoids the rush."
+        },
+        {
+          "q": "Is maintenance worth it on an older boiler?",
+          "a": "Yes. Older systems benefit the most, since small problems like a dirty burner or a weak low-water cutoff cost less to fix early."
+        }
+      ],
+      "topic": "Maintenance"
+    }
+  ],
+
+  "steps": [
+    { "title": "Call, text, or send the form.", "body": "Whichever is easier. The form takes about 30 seconds." },
+    { "title": "You get an automatic confirmation text.", "body": "It arrives in a few seconds, so you know the request went through and the owner has it." },
+    { "title": "We diagnose and quote in writing.", "body": "A tech looks at the system and gives you the price before any work starts." },
+    { "title": "We fix it and follow up.", "body": "After the repair, we check back to make sure the heat is holding." }
+  ],
+
+  "reviews": {
+    "_note": "Anything marked \"sample\": true only renders while demo.enabled is true. Replace it with the client's real numbers and reviews, then delete the sample flag.",
+    "google": { "rating": "4.9", "count": "212", "url": "", "sample": true },
+    "yelp": { "rating": "4.8", "count": "64", "url": "", "sample": true },
+    "featured": {
+      "quote": "Boiler quit on a Sunday night. I sent the form, got a text back in a couple of minutes, and we had heat again Monday morning.",
+      "name": "Jordan P.",
+      "town": "Doylestown",
+      "source": "Google review",
+      "url": "",
+      "sample": true
+    },
+    "items": []
+  },
+
+  "heroCtas": {
+    "repair": {
+      "label": "Existing system · Repair · Maintain",
+      "text": "No heat, a boiler that won't fire, or a system due for a tune-up. Book it and the owner gets a text right away.",
+      "button": "Book a service call",
+      "topic": "No heat",
+      "fine": "Written price before any repair starts"
+    },
+    "install": {
+      "label": "New equipment · Replace · Install",
+      "text": "Boilers, heat pumps, mini-splits, and central air, sized to the house. You get a written estimate before anything is ordered.",
+      "button": "Get a written estimate",
+      "topic": "Install quote",
+      "link": "See how it works",
+      "linkHref": "#how-it-works"
+    }
+  },
+
+  "marquee": {
+    "label": "Equipment we install and service",
+    "items": ["Weil-McLain", "Burnham", "Peerless", "Mitsubishi Electric", "Daikin", "Fujitsu", "Carrier", "Lennox", "Navien", "Honeywell", "Taco", "Bosch"]
+  },
+
+  "about": {
+    "lead": "{{area.primaryTown}} heating and cooling contractor since {{business.yearFounded}}. {{business.name}} repairs, maintains, and replaces boilers, furnaces, heat pumps, and air conditioning for houses and small buildings across {{area.region}}, with steam heat as a specialty.",
+    "small": "Written estimates on installs and replacements. Call {{contact.phoneDisplay}} for repairs and no-heat calls, {{hours.display}}. Texts go to the same number.",
+    "links": [
+      { "label": "Book a service call", "href": "#request" },
+      { "label": "Maintenance plan", "href": "#maintenance" },
+      { "label": "Emergency no-heat", "href": "services/emergency/" },
+      { "label": "Every town we cover", "href": "areas/" }
+    ]
+  },
+
+  "projectsSection": {
+    "title": "Three recent jobs.",
+    "intro": "Real systems in real houses around {{area.primaryTown}}. Each one started with a phone call or the form."
+  },
+
+  "projects": [
+    {
+      "sample": true,
+      "service": "boiler-replacement",
+      "town": "Doylestown",
+      "tag": "Boiler replacement",
+      "title": "Steam boiler replacement in a 1920s twin",
+      "summary": "The old boiler was leaking between sections and twice the size the house needed. We sized the new one to the radiators, re-pitched two sagging mains, and replaced every main vent. The banging went out with the old boiler.",
+      "facts": [
+        { "k": "System", "v": "Gas steam boiler" },
+        { "k": "Scope", "v": "Boiler, near-boiler piping, vents" },
+        { "k": "On site", "v": "2 days" }
+      ],
+      "photo": { "alt": "New steam boiler and near-boiler piping in a Doylestown basement", "need": "The finished boiler install, showing the near-boiler piping." }
+    },
+    {
+      "sample": true,
+      "service": "mini-splits",
+      "town": "Warrington",
+      "tag": "Ductless mini-split",
+      "title": "Year-round comfort for a finished attic",
+      "summary": "The attic office was the coldest room in January and unusable in July. One cold-climate mini-split now heats and cools it without touching the boiler.",
+      "facts": [
+        { "k": "System", "v": "1-zone cold-climate heat pump" },
+        { "k": "On site", "v": "1 day" }
+      ],
+      "photo": { "alt": "Ductless mini-split head on an attic wall in Warrington", "need": "The indoor head on the wall, or the outdoor unit on its pad." }
+    },
+    {
+      "sample": true,
+      "service": "ptac",
+      "town": "Lansdale",
+      "tag": "PTAC replacement",
+      "title": "Ten PTAC swaps in an apartment building",
+      "summary": "Management needed ten failing units replaced between tenants. We matched the existing sleeves, sent the COI ahead, and worked floor by floor.",
+      "facts": [
+        { "k": "System", "v": "PTAC heat pumps" },
+        { "k": "On site", "v": "3 days" }
+      ],
+      "photo": { "alt": "Replacement PTAC units staged in a Lansdale apartment hallway", "need": "New PTAC units, or one installed in its wall sleeve." }
+    }
+  ],
+
+  "plan": {
+    "title": "A simple maintenance plan.",
+    "intro": "One plan, two visits a year. It is the easiest way to avoid a January no-heat call.",
+    "includes": [
+      "A fall heating visit: boiler or furnace cleaned, tested, and adjusted",
+      "A spring cooling visit: coils, refrigerant pressures, and the condensate line",
+      "A written report after each visit",
+      "Filter sizes and a reminder schedule for your system"
+    ],
+    "priorityScheduling": false,
+    "price": "",
+    "priceUnit": "per year",
+    "priceFallback": "Ask us for this year's rate.",
+    "cta": "Ask about the plan"
+  },
+
+  "faq": [
+    {
+      "q": "Do you handle emergency no-heat calls?",
+      "a": "Yes. No-heat calls come first during business hours, {{hours.display}}. Call {{contact.phoneDisplay}} so we can ask a few quick questions and get someone moving."
+    },
+    {
+      "q": "What areas do you cover?",
+      "a": "{{area.summary}}. The full list is in the Where we work section on this page. Not sure about your street? Call {{contact.phoneDisplay}}."
+    },
+    {
+      "q": "Do you work on boilers, steam, mini-splits, and PTAC units?",
+      "a": "Yes. We service steam and hot-water boilers, steam radiator systems, ductless mini-splits, PTAC and through-the-wall units, furnaces, heat pumps, and central air."
+    },
+    {
+      "q": "What happens after I submit the form?",
+      "a": "The owner gets a text with your name, number, and what is going on. You get an automatic text confirming we received it. Then we call or text you back to set a time."
+    },
+    {
+      "q": "Do I get a price before work starts?",
+      "a": "Yes. We diagnose first and give you the price in writing. Nothing gets repaired until you say yes."
+    },
+    {
+      "q": "Can you provide a COI for my building?",
+      "a": "Yes. Send us the certificate holder and the building management contact, and we will email a certificate of insurance before the visit."
+    },
+    {
+      "q": "Are you licensed and insured?",
+      "a": "Yes. Our {{business.licenseLabel}} is {{business.license}}, and we carry liability insurance. Ask and we will email proof."
+    },
+    {
+      "q": "Do you offer a maintenance plan?",
+      "a": "Yes. Two visits a year, one for heating and one for cooling, with a written report each time. Ask for this year's rate when you call."
+    }
+  ],
+
+  "photos": {
+    "hero": {
+      "src": "",
+      "width": 1200,
+      "height": 1500,
+      "alt": "Cast-iron steam boiler in the basement of a {{area.primaryTown}} stone house",
+      "caption": "Steam boiler in a {{area.primaryTown}} stone house.",
+      "need": "The best real job photo the client has. Tall framing works best: a boiler room, a rooftop unit, or the van on a local street."
+    },
+    "steps": {
+      "src": "",
+      "width": 1500,
+      "height": 1000,
+      "alt": "Technician checking a cast-iron steam boiler in a {{area.primaryTown}} basement",
+      "need": "A tech working on a boiler or furnace on a real job. Faces only with permission."
+    },
+    "services": {
+      "src": "",
+      "width": 1500,
+      "height": 1000,
+      "alt": "{{business.name}} service van parked on a {{area.primaryTown}} street",
+      "need": "The company van or truck, side view, name visible."
+    }
+  },
+
+  "legal": {
+    "updated": "November 18, 2026",
+    "retention": "We keep request records for up to three years so we have a service history for your address. Ask and we will delete yours sooner, unless we need it for an open job or a legal reason."
+  }
+}

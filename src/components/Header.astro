@@ -1,0 +1,45 @@
+---
+// Sticky header: brand, mega menus (desktop) / drawer (below 1120px), call and request buttons.
+import MegaMenu from './MegaMenu.astro';
+import IconPhone from './icons/IconPhone.astro';
+import { site, url } from '../lib/site';
+
+interface Props {
+  section?: string;
+  isContact?: boolean;
+  requestHref: string;
+}
+
+const { section = '', isContact = false, requestHref } = Astro.props;
+const { business, contact, navMenus } = site;
+---
+<header class="site-header" data-header>
+  <div class="wrap header-row">
+    <a class="brand" href={url('')}>
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">{business.name}</span>
+      {business.yearFounded && <span class="brand-est mono">Est. {business.yearFounded}</span>}
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+      <ul class="nav-list">
+        {navMenus.map((menu) => <MegaMenu menu={menu} current={menu.id === section} />)}
+        <li class="nav-item"><a class="nav-top" href={url('contact/')} aria-current={isContact ? 'page' : undefined}>Contact</a></li>
+      </ul>
+      <div class="nav-drawer-actions">
+        <a class="btn btn-ghost-dark" href={contact.phoneHref}><IconPhone />Call {contact.phoneDisplay}</a>
+        {contact.smsHref && <a class="btn btn-ghost-dark" href={contact.smsHref}>Text us</a>}
+        <a class="btn btn-primary" href={requestHref}>Request service</a>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href={contact.phoneHref}><IconPhone /><span class="num">{contact.phoneDisplay}</span><span class="short">Call</span></a>
+      {contact.smsHref && <a class="btn btn-sm btn-ghost-dark header-text" href={contact.smsHref}>Text us</a>}
+      <a class="btn btn-sm btn-primary header-request" href={requestHref}>Request service</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="visually-hidden">Menu</span>
+        <svg class="i-open" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2 5h16M2 10h16M2 15h16"/></svg>
+        <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
